@@ -14,6 +14,7 @@
       --rare: #6c8ebf;
       --epic: #9673a6;
       --legendary: #d6b656;
+      --seasonal: #83f0ba;
       --mythic: #ea6b66;
       --special: #ffbeef;
     }
@@ -176,6 +177,7 @@
     .rarity-Rare { border-color: var(--rare); }
     .rarity-Epic { border-color: var(--epic); }
     .rarity-Legendary { border-color: var(--legendary); box-shadow: 0 0 15px rgba(214, 182, 86, 0.4); }
+    .rarity-Seasonal { border-color: var(--seasonal); box-shadow: 0 0 15px rgba(rgb(144, 209, 177 0.4) }
     .rarity-Mythic { border-color: var(--mythic); box-shadow: 0 0 20px rgba(234, 107, 102, 0.6); }
     .rarity-Special { border-color: var(--special); box-shadow: 0 0 20px rgba(255, 190, 239, 0.6); }
 
@@ -794,6 +796,9 @@
       { name: "cool communist", image: "images/coolcommunist.jpg" },
       { name: "Xplode09", image: "images/xplode.webp" }
     ],
+    Seasonal: [
+      {name: "The Turkey", image: "images/turkey.webp" },
+      ],
     Mythic: [
       { name: "Akuriserv (Rin)", image: "images/rin.webp" },
       { name: "cinder__block", image: "images/cinder.webp" },
@@ -818,12 +823,14 @@
   const RARITIES = [
     { name: "Special", chance: 0.02},
     { name: "Mythic", chance: 0.075 },
+    { name: "Seasonal", chance: 0.405 },
     { name: "Legendary", chance: 0.3 },
     { name: "Epic", chance: 1.7 },
     { name: "Rare", chance: 7.5 },
     { name: "Uncommon", chance: 15.0 },
-    { name: "Common", chance: 75.405 }
+    { name: "Common", chance: 75.0 }
   ];
+  // ADD SEASONAL RATING BACK TO COMMON AFTER HOLIDAY AND SET CHANCE TO 0
 
   // 2. Exact Modifier Rates
   const MODIFIERS = [
@@ -839,6 +846,7 @@
     Rare: 100,
     Epic: 400,
     Legendary: 800,
+    Seasonal: 1500,
     Mythic: 2400,
     Special: 8192
   };
@@ -953,11 +961,12 @@
   const RARITY_ORDER = {
     Special: 1,
     Mythic: 2,
-    Legendary: 3,
-    Epic: 4,
-    Rare: 5,
-    Uncommon: 6,
-    Common: 7
+    Seasonal: 3,
+    Legendary: 4,
+    Epic: 5,
+    Rare: 6,
+    Uncommon: 7,
+    Common: 8
   };
   let coins = parseInt(localStorage.getItem("gacha_coins")) || 0;
   let xp = parseInt(localStorage.getItem("gacha_xp")) || 0;
