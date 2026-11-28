@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coin Rework Calculator</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono for crisp numbers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#151e32',
+              925: '#0b1120',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar and subtle visual enhancements */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    /* Remove number input spinner arrows for cleaner look */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Top Navigation / Header -->
+  <header class="border-b border-slate-800/80 bg-slate-900/70 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 font-extrabold text-xl">
+          🪙
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Coin Rework Calculator</h1>
+          <p class="text-xs text-slate-400">MATH BY XBLADEXGMD &amp; CODE BY GOOGLE GEMINI</p>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="flex items-center gap-2.5">
+        <button
+          id="sampleBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition cursor-pointer"
+        >
+          Fill Sample Stats
+        </button>
+        <button
+          id="resetBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-rose-950/60 text-slate-300 hover:text-rose-300 border border-slate-700 hover:border-rose-800/60 transition cursor-pointer"
+        >
+          Reset All
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- LEFT / MAIN COLUMN: Inputs (7 cols on lg) -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- SECTION 1: SHOP UPGRADES & CURRENT BALANCE -->
+        <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Step 1 &amp; 2</span>
+              <h2 class="text-lg font-bold text-white mt-0.5">Shop Upgrades, Clovers &amp; Balance</h2>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">Live Sync</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Current Slot Count (3-10) -->
+            <div class="bg-slate-950/60 border border-slate-800/90 rounded-xl p-4">
+              <label for="slotCount" class="block text-sm font-semibold text-slate-200 mb-1">
+                Current Slot Count (3–10)
+              </label>
+              <p class="text-xs text-slate-400 mb-2.5">Maps slot tier to invested coin value</p>
+              <select
+                id="slotCount"
+                class="w-full bg-slate-900 border border-slate-700 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl px-3.5 py-2.5 text-sm font-medium text-white outline-none transition"
+              >
+                <option value="0">3 Slots — [0 Coins]</option>
+                <option value="1000">4 Slots — [1,000 Coins]</option>
+                <option value="3000">5 Slots — [3,000 Coins]</option>
+                <option value="7000">6 Slots — [7,000 Coins]</option>
+                <option value="15000">7 Slots — [15,000 Coins]</option>
+                <option value="31000">8 Slots — [31,000 Coins]</option>
+                <option value="63000">9 Slots — [63,000 Coins]</option>
+                <option value="127000">10 Slots — [127,000 Coins]</option>
+              </select>
+            </div>
+
+            <!-- Time Reduction Level (0-6) -->
+            <div class="bg-slate-950/60 border border-slate-800/90 rounded-xl p-4">
+              <label for="timeReduction" class="block text-sm font-semibold text-slate-200 mb-1">
+                Time Reduction Level (0–6)
+              </label>
+              <p class="text-xs text-slate-400 mb-2.5">Maps reduction tier to invested coin value</p>
+              <select
+                id="timeReduction"
+                class="w-full bg-slate-900 border border-slate-700 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl px-3.5 py-2.5 text-sm font-medium text-white outline-none transition"
+              >
+                <option value="0">Level 0 — [0 Coins]</option>
+                <option value="10000">Level 1 — [10,000 Coins]</option>
+                <option value="25000">Level 2 — [25,000 Coins]</option>
+                <option value="45000">Level 3 — [45,000 Coins]</option>
+                <option value="75000">Level 4 — [75,000 Coins]</option>
+                <option value="125000">Level 5 — [125,000 Coins]</option>
+                <option value="205000">Level 6 — [205,000 Coins]</option>
+              </select>
+            </div>
+
+            <!-- Clovers Owned -->
+            <div class="bg-slate-950/60 border border-slate-800/90 rounded-xl p-4">
+              <label for="cloversOwned" class="block text-sm font-semibold text-slate-200 mb-1">
+                Clovers Owned
+              </label>
+              <p class="text-xs text-slate-400 mb-2.5">Worth 1 coin per clover owned</p>
+              <div class="relative">
+                <input
+                  id="cloversOwned"
+                  type="number"
+                  min="0"
+                  step="1"
+                  value="0"
+                  placeholder="0"
+                  class="w-full bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-xl pl-3.5 pr-16 py-2.5 text-sm font-mono font-semibold text-white outline-none transition"
+                />
+                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-emerald-400">
+                  🍀 ×1
+                </span>
+              </div>
+            </div>
+
+            <!-- Pot of Gold Multiplier (0% to 26% even only) -->
+            <div class="bg-slate-950/60 border border-slate-800/90 rounded-xl p-4">
+              <label for="potOfGold" class="block text-sm font-semibold text-slate-200 mb-1">
+                Pot of Gold Level (%)
+              </label>
+              <p class="text-xs text-slate-400 mb-2.5">Boosts Card Stats total (0%–26% even)</p>
+              <select
+                id="potOfGold"
+                class="w-full bg-slate-900 border border-slate-700 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl px-3.5 py-2.5 text-sm font-mono font-semibold text-amber-300 outline-none transition"
+              >
+                <option value="0">0% (No Multiplier)</option>
+                <option value="2">+2% Card Value</option>
+                <option value="4">+4% Card Value</option>
+                <option value="6">+6% Card Value</option>
+                <option value="8">+8% Card Value</option>
+                <option value="10">+10% Card Value</option>
+                <option value="12">+12% Card Value</option>
+                <option value="14">+14% Card Value</option>
+                <option value="16">+16% Card Value</option>
+                <option value="18">+18% Card Value</option>
+                <option value="20">+20% Card Value</option>
+                <option value="22">+22% Card Value</option>
+                <option value="24">+24% Card Value</option>
+                <option value="26">+26% Card Value (Max)</option>
+              </select>
+            </div>
+
+            <!-- Current Coin Balance (Full width on sm) -->
+            <div class="sm:col-span-2 bg-gradient-to-r from-amber-500/10 via-slate-950/80 to-slate-950/80 border border-amber-500/30 rounded-xl p-4">
+              <label for="currentBalance" class="block text-sm font-bold text-amber-300 mb-1">
+                Current Available Coin Balance
+              </label>
+              <p class="text-xs text-slate-400 mb-2.5">Exact spendable coins currently held in your wallet</p>
+              <div class="relative">
+                <input
+                  id="currentBalance"
+                  type="number"
+                  min="0"
+                  step="any"
+                  value="0"
+                  placeholder="Enter exact coin balance..."
+                  class="w-full bg-slate-900 border border-amber-500/40 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 rounded-xl pl-4 pr-20 py-3 text-base font-mono font-bold text-white outline-none transition"
+                />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold tracking-wider uppercase text-amber-400">
+                  COINS
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: CARD STATS (REVERSE ORDER: Shiny Special -> Normal Common) -->
+        <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-purple-400">Card Collection</span>
+              <h2 class="text-lg font-bold text-white mt-0.5">Card Stats (Highest to Lowest)</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Ordered from Shiny Special down to Normal Common</p>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl px-3.5 py-2 text-right">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400">Boosted Card Value</div>
+              <div id="headerCardTotal" class="text-sm font-mono font-bold text-purple-300">0</div>
+            </div>
+          </div>
+
+          <!-- Filter / Search inside cards for convenience -->
+          <div class="mb-4">
+            <input
+              id="cardFilter"
+              type="text"
+              placeholder="Filter cards (e.g. Shiny, Mythic, Special, Common)..."
+              class="w-full bg-slate-950/80 border border-slate-800 focus:border-purple-500 rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 outline-none transition"
+            />
+          </div>
+
+          <!-- Container populated dynamically in reverse order -->
+          <div id="cardInputsContainer" class="space-y-4"></div>
+        </section>
+      </div>
+
+      <!-- RIGHT / STICKY COLUMN: Results & Calculation Breakdown (5 cols on lg) -->
+      <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+
+        <!-- PRIMARY RESULTS CARD -->
+        <section class="bg-gradient-to-b from-slate-900 to-slate-925 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-bold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Rework Valuation Summary
+            </h2>
+            <span class="text-[11px] font-mono text-slate-400 bg-slate-800/80 px-2.5 py-1 rounded-lg">
+              +22% Sim
+            </span>
+          </div>
+
+          <!-- Main KPI Cards -->
+          <div class="space-y-3.5">
+            <!-- Current Net Worth -->
+            <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Current Net Worth</span>
+                <span class="text-[11px] font-mono text-slate-500">currentNetWorth</span>
+              </div>
+              <div id="displayCurrentNetWorth" class="text-2xl sm:text-3xl font-mono font-extrabold text-slate-100 mt-1 break-all">
+                0
+              </div>
+            </div>
+
+            <!-- New Net Worth -->
+            <div class="bg-gradient-to-br from-emerald-500/15 via-slate-950/90 to-slate-950/90 border border-emerald-500/40 rounded-xl p-4 shadow-lg shadow-emerald-950/20">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">New Net Worth (Post-Rework)</span>
+                <span class="text-[11px] font-mono text-emerald-500/80">newNetWorth</span>
+              </div>
+              <div id="displayNewNetWorth" class="text-2xl sm:text-3xl font-mono font-extrabold text-emerald-300 mt-1 break-all">
+                77,600
+              </div>
+            </div>
+
+            <!-- Difference -->
+            <div id="diffContainer" class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Net Difference</span>
+                <span id="displayDiffPercent" class="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">
+                  +0.00%
+                </span>
+              </div>
+              <div id="displayDifference" class="text-xl sm:text-2xl font-mono font-bold text-emerald-400 mt-1 break-all">
+                +77,600
+              </div>
+              <p id="diffSubtext" class="text-xs text-slate-400 mt-1">
+                New Net Worth minus Current Net Worth
+              </p>
+            </div>
+          </div>
+
+          <!-- Package Simulation Mode Note & Toggle -->
+          <div class="mt-5 pt-4 border-t border-slate-800/80">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-semibold text-slate-300">Package Bonus Rounding</div>
+                <div class="text-[11px] text-slate-400">Whole packages opened (+22% per step)</div>
+              </div>
+              <select
+                id="simMode"
+                class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-200 outline-none focus:border-amber-500"
+              >
+                <option value="ceil">Whole Packages (Ceil)</option>
+                <option value="floor">Completed Packages (Floor)</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP-BY-STEP FORMULA BREAKDOWN -->
+        <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-4 flex items-center justify-between">
+            <span>Step-by-Step Calculation Log</span>
+            <span class="text-[11px] font-normal normal-case text-slate-400">Live variables</span>
+          </h3>
+
+          <div class="space-y-2.5 text-xs">
+            <!-- Saved Asset Values -->
+            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+              <span class="text-slate-400">1. Current Slot Count Value:</span>
+              <span id="logSlotValue" class="font-mono font-semibold text-slate-200">0</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+              <span class="text-slate-400">2. Time Reduction Value:</span>
+              <span id="logTimeValue" class="font-mono font-semibold text-slate-200">0</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+              <span class="text-slate-400">3. Clovers Owned Value:</span>
+              <span id="logCloversValue" class="font-mono font-semibold text-slate-200">0</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+              <span class="text-slate-400">4a. Raw Card Stats Total:</span>
+              <span id="logRawCards" class="font-mono font-semibold text-slate-200">0</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+              <span class="text-slate-400">4b. Card Stats (+Pot of Gold):</span>
+              <span id="logBoostedCards" class="font-mono font-semibold text-purple-300">0</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+              <span class="text-slate-400">5. Current Coin Balance:</span>
+              <span id="logBalance" class="font-mono font-semibold text-amber-300">0</span>
+            </div>
+
+            <!-- Intermediate Variables -->
+            <div class="pt-2 pb-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-400/90">Package &amp; Cap Simulation</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+              <span class="text-slate-400">coinsAfterCI (Balance):</span>
+              <span id="logCoinsAfterCI" class="font-mono font-semibold text-white">0</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+              <span class="text-slate-400">Bonuses (10,000 → 76,600):</span>
+              <span id="logBonusesToCap" class="font-mono font-semibold text-slate-300">11 bonuses</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+              <span class="text-slate-400">Bonuses (76,600 → coinsAfterCI):</span>
+              <span id="logBonusesPostCap" class="font-mono font-semibold text-cyan-300">0 bonuses</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+              <span class="text-slate-400">postReworkPB (× 68,940):</span>
+              <span id="logPostReworkPB" class="font-mono font-semibold text-cyan-300">0</span>
+            </div>
+            <div class="flex justify-between py-1.5">
+              <span class="text-slate-400">Base Rework Constant:</span>
+              <span class="font-mono font-semibold text-emerald-400">+77,600</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Card Definitions in REVERSE order (Shiny Special at top -> Normal Common at bottom)
+     * Grouped by Rarity Tier for clean visual organization while maintaining exact reverse order.
+     */
+    const CARD_TIERS = [
+      {
+        rarity: 'Special',
+        badgeColor: 'text-rose-300 bg-rose-500/15 border-rose-500/30',
+        cards: [
+          { id: 'shiny_special', name: 'Shiny Special', variant: 'Shiny', multiplier: 65536 },
+          { id: 'foil_special', name: 'Foil Special', variant: 'Foil', multiplier: 32768 },
+          { id: 'holo_special', name: 'Holo Special', variant: 'Holo', multiplier: 16384 },
+          { id: 'normal_special', name: 'Normal Special', variant: 'Normal', multiplier: 8192 },
+        ]
+      },
+      {
+        rarity: 'Mythic',
+        badgeColor: 'text-fuchsia-300 bg-fuchsia-500/15 border-fuchsia-500/30',
+        cards: [
+          { id: 'shiny_mythic', name: 'Shiny Mythic', variant: 'Shiny', multiplier: 14400 },
+          { id: 'foil_mythic', name: 'Foil Mythic', variant: 'Foil', multiplier: 7200 },
+          { id: 'holo_mythic', name: 'Holo Mythic', variant: 'Holo', multiplier: 4800 },
+          { id: 'normal_mythic', name: 'Normal Mythic', variant: 'Normal', multiplier: 2400 },
+        ]
+      },
+      {
+        rarity: 'Seasonal',
+        badgeColor: 'text-cyan-300 bg-cyan-500/15 border-cyan-500/30',
+        cards: [
+          { id: 'shiny_seasonal', name: 'Shiny Seasonal', variant: 'Shiny', multiplier: 12000 },
+          { id: 'foil_seasonal', name: 'Foil Seasonal', variant: 'Foil', multiplier: 6000 },
+          { id: 'holo_seasonal', name: 'Holo Seasonal', variant: 'Holo', multiplier: 3000 },
+          { id: 'normal_seasonal', name: 'Normal Seasonal', variant: 'Normal', multiplier: 1500 },
+        ]
+      },
+      {
+        rarity: 'Legendary',
+        badgeColor: 'text-amber-300 bg-amber-500/15 border-amber-500/30',
+        cards: [
+          { id: 'shiny_legendary', name: 'Shiny Legendary', variant: 'Shiny', multiplier: 6400 },
+          { id: 'foil_legendary', name: 'Foil Legendary', variant: 'Foil', multiplier: 3200 },
+          { id: 'holo_legendary', name: 'Holo Legendary', variant: 'Holo', multiplier: 1600 },
+          { id: 'normal_legendary', name: 'Normal Legendary', variant: 'Normal', multiplier: 800 },
+        ]
+      },
+      {
+        rarity: 'Epic',
+        badgeColor: 'text-purple-300 bg-purple-500/15 border-purple-500/30',
+        cards: [
+          { id: 'shiny_epic', name: 'Shiny Epic', variant: 'Shiny', multiplier: 3200 },
+          { id: 'foil_epic', name: 'Foil Epic', variant: 'Foil', multiplier: 1600 },
+          { id: 'holo_epic', name: 'Holo Epic', variant: 'Holo', multiplier: 800 },
+          { id: 'normal_epic', name: 'Normal Epic', variant: 'Normal', multiplier: 400 },
+        ]
+      },
+      {
+        rarity: 'Rare',
+        badgeColor: 'text-blue-300 bg-blue-500/15 border-blue-500/30',
+        cards: [
+          { id: 'shiny_rare', name: 'Shiny Rare', variant: 'Shiny', multiplier: 800 },
+          { id: 'foil_rare', name: 'Foil Rare', variant: 'Foil', multiplier: 400 },
+          { id: 'holo_rare', name: 'Holo Rare', variant: 'Holo', multiplier: 200 },
+          { id: 'normal_rare', name: 'Normal Rare', variant: 'Normal', multiplier: 100 },
+        ]
+      },
+      {
+        rarity: 'Uncommon',
+        badgeColor: 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30',
+        cards: [
+          { id: 'shiny_uncommon', name: 'Shiny Uncommon', variant: 'Shiny', multiplier: 160 },
+          { id: 'foil_uncommon', name: 'Foil Uncommon', variant: 'Foil', multiplier: 80 },
+          { id: 'holo_uncommon', name: 'Holo Uncommon', variant: 'Holo', multiplier: 40 },
+          { id: 'normal_uncommon', name: 'Normal Uncommon', variant: 'Normal', multiplier: 20 },
+        ]
+      },
+      {
+        rarity: 'Common',
+        badgeColor: 'text-slate-300 bg-slate-500/15 border-slate-500/30',
+        cards: [
+          { id: 'shiny_common', name: 'Shiny Common', variant: 'Shiny', multiplier: 80 },
+          { id: 'foil_common', name: 'Foil Common', variant: 'Foil', multiplier: 40 },
+          { id: 'holo_common', name: 'Holo Common', variant: 'Holo', multiplier: 20 },
+          { id: 'normal_common', name: 'Normal Common', variant: 'Normal', multiplier: 10 },
+        ]
+      }
+    ];
+
+    // Variant pill styling helper
+    function getVariantStyle(variant) {
+      switch (variant) {
+        case 'Shiny':
+          return 'bg-amber-400/20 text-amber-300 border-amber-400/40';
+        case 'Foil':
+          return 'bg-cyan-400/20 text-cyan-300 border-cyan-400/40';
+        case 'Holo':
+          return 'bg-fuchsia-400/20 text-fuchsia-300 border-fuchsia-400/40';
+        default:
+          return 'bg-slate-800 text-slate-400 border-slate-700';
+      }
+    }
+
+    // Format numbers cleanly with commas and up to 2 decimals if fractional
+    function formatNumber(num) {
+      if (!Number.isFinite(num)) return '0';
+      const isWhole = Math.abs(num - Math.round(num)) < 1e-6;
+      if (isWhole) {
+        return Math.round(num).toLocaleString('en-US');
+      }
+      return num.toLocaleString('en-US', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      });
+    }
+
+    /**
+     * Static calculation for bonuses needed to go from 10,000 to 76,600 at +22% per bonus:
+     * 10,000 * (1.22^10) = 73,046.31
+     * 10,000 * (1.22^11) = 89,116.50 (>= 76,600) -> 11 bonuses
+     */
+    const BONUSES_10K_TO_76600 = (() => {
+      let coins = 10000;
+      let count = 0;
+      while (coins < 76600) {
+        coins *= 1.22;
+        count++;
+      }
+      return count; // 11
+    })();
+
+    // Render all 32 card inputs in reverse order
+    function renderCardInputs() {
+      const container = document.getElementById('cardInputsContainer');
+      container.innerHTML = '';
+
+      CARD_TIERS.forEach((tier) => {
+        const tierSection = document.createElement('div');
+        tierSection.className = 'card-tier-group bg-slate-950/60 border border-slate-800/90 rounded-xl p-4';
+        tierSection.dataset.rarity = tier.rarity.toLowerCase();
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between mb-3';
+        header.innerHTML = `
+          <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border ${tier.badgeColor}">
+            ${tier.rarity} Tier
+          </span>
+          <span class="tier-subtotal text-xs font-mono text-slate-400" id="subtotal_${tier.rarity}">
+            0 coins
+          </span>
+        `;
+        tierSection.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+
+        tier.cards.forEach((card) => {
+          const row = document.createElement('div');
+          row.className = 'card-input-row flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-xl px-3 py-2 transition';
+          row.dataset.search = `${card.name.toLowerCase()} ${tier.rarity.toLowerCase()} ${card.variant.toLowerCase()}`;
+
+          row.innerHTML = `
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded border ${getVariantStyle(card.variant)}">
+                  ${card.variant}
+                </span>
+                <span class="text-xs font-semibold text-slate-200 truncate">${card.name}</span>
+              </div>
+              <div class="text-[11px] font-mono text-slate-400 mt-0.5">
+                [${card.multiplier.toLocaleString('en-US')} / card]
+              </div>
+            </div>
+            <input
+              type="number"
+              id="card_${card.id}"
+              data-multiplier="${card.multiplier}"
+              data-rarity="${tier.rarity}"
+              min="0"
+              step="1"
+              value="0"
+              aria-label="${card.name} count"
+              class="card-count-input w-20 sm:w-24 bg-slate-950 border border-slate-700 focus:border-purple-400 focus:ring-2 focus:ring-purple-400/20 rounded-lg px-2.5 py-1.5 text-right text-sm font-mono font-semibold text-white outline-none transition"
+            />
+          `;
+          grid.appendChild(row);
+        });
+
+        tierSection.appendChild(grid);
+        container.appendChild(tierSection);
+      });
+    }
+
+    // Core calculation function following steps 1 through 4
+    function recalculate() {
+      // 1. Gather Shop Upgrades, Clovers, and Current Balance
+      const slotValue = parseFloat(document.getElementById('slotCount').value) || 0;
+      const timeReductionValue = parseFloat(document.getElementById('timeReduction').value) || 0;
+      const cloversCount = Math.max(0, parseFloat(document.getElementById('cloversOwned').value) || 0);
+      const cloversValue = cloversCount * 1;
+      const currentBalance = Math.max(0, parseFloat(document.getElementById('currentBalance').value) || 0);
+
+      // Gather Card Stats
+      let rawCardStats = 0;
+      const tierSubtotals = {};
+
+      document.querySelectorAll('.card-count-input').forEach((input) => {
+        const count = Math.max(0, parseFloat(input.value) || 0);
+        const mult = parseFloat(input.dataset.multiplier) || 0;
+        const rarity = input.dataset.rarity;
+        const val = count * mult;
+
+        rawCardStats += val;
+        tierSubtotals[rarity] = (tierSubtotals[rarity] || 0) + val;
+      });
+
+      // Update per-tier subtotals in UI
+      Object.keys(tierSubtotals).forEach((rarity) => {
+        const el = document.getElementById(`subtotal_${rarity}`);
+        if (el) {
+          el.textContent = `${formatNumber(tierSubtotals[rarity])} base`;
+        }
+      });
+
+      // 2. Card Stat Multiplier ("Pot of Gold" 0% to 26% even)
+      const potOfGoldPercent = parseFloat(document.getElementById('potOfGold').value) || 0;
+      const boostedCardStats = rawCardStats * (1 + potOfGoldPercent / 100);
+
+      // 3. Calculation for currentNetWorth and coinsAfterCI
+      const nonBalanceAssets = slotValue + timeReductionValue + cloversValue + boostedCardStats;
+      const currentNetWorth = nonBalanceAssets + currentBalance;
+
+      // Subtract every saved number EXCEPT current coin balance from currentNetWorth
+      const coinsAfterCI = Math.max(0, currentNetWorth - nonBalanceAssets);
+
+      // Simulate +22% package bonuses from 76,600 to coinsAfterCI
+      const simMode = document.getElementById('simMode').value;
+      let bonusesFrom76600 = 0;
+
+      if (coinsAfterCI > 76600) {
+        let simCoins = 76600;
+        let steps = 0;
+        // Safety cap of 10,000 iterations to prevent infinite loops on extreme numbers
+        while (simCoins < coinsAfterCI && steps < 10000) {
+          simCoins *= 1.22;
+          steps++;
+        }
+        if (simMode === 'floor' && simCoins > coinsAfterCI && steps > 0) {
+          bonusesFrom76600 = steps - 1;
+        } else {
+          bonusesFrom76600 = steps;
+        }
+      }
+
+      // Multiply bonuses from 76,600 to coinsAfterCI by 68,940
+      const postReworkPB = bonusesFrom76600 * 68940;
+
+      // 4. Final Calculation:
+      // Add 77600, postReworkPB, Current Slot Count, Time Reduction Level, Clovers owned, and Card Stats AFTER % multiplier
+      const newNetWorth = postReworkPB + slotValue + timeReductionValue + cloversValue + boostedCardStats;
+      const difference = newNetWorth - currentNetWorth;
+
+      // Update Primary Summary Display
+      document.getElementById('headerCardTotal').textContent = `${formatNumber(boostedCardStats)} coins`;
+      document.getElementById('displayCurrentNetWorth').textContent = formatNumber(currentNetWorth);
+      document.getElementById('displayNewNetWorth').textContent = formatNumber(newNetWorth);
+
+      const diffEl = document.getElementById('displayDifference');
+      const diffPctEl = document.getElementById('displayDiffPercent');
+      const diffSign = difference >= 0 ? '+' : '';
+      diffEl.textContent = `${diffSign}${formatNumber(difference)}`;
+
+      if (difference > 0) {
+        diffEl.className = 'text-xl sm:text-2xl font-mono font-bold text-emerald-400 mt-1 break-all';
+        diffPctEl.className = 'text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300';
+      } else if (difference < 0) {
+        diffEl.className = 'text-xl sm:text-2xl font-mono font-bold text-rose-400 mt-1 break-all';
+        diffPctEl.className = 'text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300';
+      } else {
+        diffEl.className = 'text-xl sm:text-2xl font-mono font-bold text-slate-300 mt-1 break-all';
+        diffPctEl.className = 'text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300';
+      }
+
+      if (currentNetWorth > 0) {
+        const pctChange = (difference / currentNetWorth) * 100;
+        diffPctEl.textContent = `${pctChange >= 0 ? '+' : ''}${pctChange.toFixed(2)}%`;
+      } else {
+        diffPctEl.textContent = difference > 0 ? '+∞%' : '0.00%';
+      }
+
+      // Update Step-by-Step Breakdown Log
+      document.getElementById('logSlotValue').textContent = formatNumber(slotValue);
+      document.getElementById('logTimeValue').textContent = formatNumber(timeReductionValue);
+      document.getElementById('logCloversValue').textContent = formatNumber(cloversValue);
+      document.getElementById('logRawCards').textContent = formatNumber(rawCardStats);
+      document.getElementById('logBoostedCards').textContent = `${formatNumber(boostedCardStats)} (+${potOfGoldPercent}%)`;
+      document.getElementById('logBalance').textContent = formatNumber(currentBalance);
+      document.getElementById('logCoinsAfterCI').textContent = formatNumber(coinsAfterCI);
+      document.getElementById('logBonusesToCap').textContent = `${BONUSES_10K_TO_76600} bonuses (static)`;
+      document.getElementById('logBonusesPostCap').textContent = `${bonusesFrom76600} bonus${bonusesFrom76600 === 1 ? '' : 'es'}`;
+      document.getElementById('logPostReworkPB').textContent = formatNumber(postReworkPB);
+    }
+
+    // Filter card list by text query
+    function filterCards(query) {
+      const q = query.trim().toLowerCase();
+      document.querySelectorAll('.card-tier-group').forEach((group) => {
+        let visibleInGroup = 0;
+        group.querySelectorAll('.card-input-row').forEach((row) => {
+          const match = !q || row.dataset.search.includes(q);
+          row.style.display = match ? 'flex' : 'none';
+          if (match) visibleInGroup++;
+        });
+        group.style.display = visibleInGroup > 0 ? 'block' : 'none';
+      });
+    }
+
+    // Populate sample data for quick testing
+    function fillSampleStats() {
+      document.getElementById('slotCount').value = '31000'; // 8 slots
+      document.getElementById('timeReduction').value = '75000'; // Level 4
+      document.getElementById('cloversOwned').value = '861';
+      document.getElementById('potOfGold').value = '16'; // 16%
+      document.getElementById('currentBalance').value = '450000';
+
+      // Reset all cards first
+      document.querySelectorAll('.card-count-input').forEach((i) => (i.value = '0'));
+
+      // Set realistic sample card counts
+      const samples = {
+        shiny_special: 1,
+        normal_special: 2,
+        holo_mythic: 3,
+        shiny_legendary: 4,
+        foil_epic: 8,
+        normal_rare: 25,
+        shiny_common: 40,
+        normal_common: 120
+      };
+
+      Object.entries(samples).forEach(([id, val]) => {
+        const el = document.getElementById(`card_${id}`);
+        if (el) el.value = val;
+      });
+
+      recalculate();
+    }
+
+    // Reset all fields to 0
+    function resetAll() {
+      document.getElementById('slotCount').value = '0';
+      document.getElementById('timeReduction').value = '0';
+      document.getElementById('cloversOwned').value = '0';
+      document.getElementById('potOfGold').value = '0';
+      document.getElementById('currentBalance').value = '0';
+      document.getElementById('cardFilter').value = '';
+      filterCards('');
+
+      document.querySelectorAll('.card-count-input').forEach((input) => {
+        input.value = '0';
+      });
+
+      recalculate();
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCardInputs();
+
+      // Attach live input listeners
+      ['slotCount', 'timeReduction', 'cloversOwned', 'potOfGold', 'currentBalance', 'simMode'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', recalculate);
+        el.addEventListener('change', recalculate);
+      });
+
+      document.getElementById('cardInputsContainer').addEventListener('input', (e) => {
+        if (e.target.classList.contains('card-count-input')) {
+          recalculate();
+        }
+      });
+
+      // Select input contents on focus for fast data entry
+      document.addEventListener('focusin', (e) => {
+        if (e.target.tagName === 'INPUT' && e.target.type === 'number') {
+          e.target.select();
+        }
+      });
+
+      document.getElementById('cardFilter').addEventListener('input', (e) => {
+        filterCards(e.target.value);
+      });
+
+      document.getElementById('sampleBtn').addEventListener('click', fillSampleStats);
+      document.getElementById('resetBtn').addEventListener('click', resetAll);
+
+      // Run initial calculation
+      recalculate();
+    });
+  </script>
+</body>
+</html>
