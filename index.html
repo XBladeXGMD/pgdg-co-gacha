@@ -6,8 +6,8 @@
   <title>PGDG & Co. Gacha</title>
   <style>
     :root {
-      --bg: #121217;
-      --surface: #1e1e26;
+      --bg: #22292c;
+      --surface: #292f35;
       --text: #f0f0f5;
       --common: #a3a3a3;
       --uncommon: #82b366;
@@ -514,6 +514,81 @@
       opacity: 0.85;
     }
 
+    /* Advent Calendar */
+    .advent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+    }
+
+    .advent-card {
+    background: #1a1a24;
+    border: 2px solid #2e2e3d;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    }
+
+    .advent-card.available {
+    border-color: #f5b942;
+    background: #24211a;
+    box-shadow: 0 0 12px rgba(245, 185, 66, 0.25);
+    }
+
+    .advent-card.claimed {
+    border-color: #2ecc71;
+    opacity: 0.75;
+    }
+
+    .advent-card.missed {
+    border-color: #e74c3c;
+    opacity: 0.55;
+    }
+
+    .advent-card.locked {
+    opacity: 0.6;
+    }
+
+    .advent-date {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+    }
+
+    .advent-reward {
+    font-size: 0.85rem;
+    color: #cfcfcf;
+    min-height: 36px;
+    }
+
+    .advent-btn {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    }
+
+    .advent-btn.claim {
+    background: #f5b942;
+    color: #111;
+    }
+
+    .advent-btn.claim:hover {
+    background: #ffd166;
+    }
+
+    .advent-btn:disabled {
+    background: #2e2e3d;
+    color: #888;
+    cursor: not-allowed;
+    }
+
     /* Modal Popup */
     .modal {
       display: none;
@@ -552,13 +627,49 @@
     }
     .close-btn:hover { color: #fff; transform: none; }
     .modal-count { font-size: 0.9rem; color: #a3a3a3; font-weight: 600; }
+
+    #snow-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 9999;
+        }
+
+    .snowflake {
+        position: absolute;
+        top: -12px;
+        color: #ffffff;
+        user-select: none;
+        animation-name: snowFall, snowDrift;
+        animation-timing-function: linear, ease-in-out;
+        animation-iteration-count: infinite, infinite;
+        }
+
+        @keyframes snowFall {
+        0% {
+            transform: translateY(-12px);
+        }
+        100% {
+            transform: translateY(105vh);
+        }
+        }
+
+        @keyframes snowDrift {
+        0%, 100% {
+            margin-left: 0px;
+        }
+        50% {
+            margin-left: 24px;
+        }
+    }
   </style>
 </head>
 <body>
 
 <div class="container">
   <h1>PGDG & Co. Gacha</h1>
-
+<div id="snow-layer" aria-hidden="true"></div>
   <!-- Tab Switcher -->
   <div class="tabs">
     <button id="btn-tab-pull" class="tab-btn active" onclick="switchTab('pull')">🎴 Open Packs</button>
@@ -570,6 +681,7 @@
       📈 XP Progress
       <span id="perkTokenBadge" class="perk-badge hidden">0</span>
     </button>
+    <button id="btn-tab-advent" class="tab-btn" onclick="switchTab('advent')">🎁 Advent</button>
   </div>
 
   <!-- TAB 1: Pack Opener -->
@@ -678,6 +790,12 @@
       <div id="perkList" class="perk-list"></div>
     </div>
 
+    <div id="tab-advent" style="display: none;">
+        <h2>🎁 Advent Calendar (Dec 20, 2026 – Jan 1, 2027)</h2>
+        <p style="color: #aaa;">get you some goodies every day. missed days cannot be claimed.</p>
+        <div id="adventGrid" class="advent-grid"></div>
+    </div>
+
 
   <!-- Modal Popup for Card Preview -->
 <div id="cardModal" class="modal" onclick="closeModal()">
@@ -689,7 +807,7 @@
 </div>
 <br>
 <h2>created by xbladexgmd with help from google gemini <a href="./changelog.html">(changelog)</a></h2>
-(v1.4.1) <a id="gameInfoToast" href="./info.html">How to Play/Help</a>
+(v1.4.2) (merry christmas) <a id="gameInfoToast" href="./info.html">How to Play/Help</a>
 </div>
 
 <div id="packageLayer"></div>
@@ -815,8 +933,21 @@
       { name: "Xplode09", image: "images/xplode.webp" }
     ],
     Seasonal: [
-      {name: "The Turkey", image: "images/turkey.webp" },
-      {name: "aziya18", image: "images/aziya2.jpg" }
+        {name: "Dasher", image: "images/deer.png" },
+        {name: "Dancer", image: "images/deer.png" },
+        {name: "Prancer", image: "images/deer.png" },
+        {name: "Vixen", image: "images/deer.png" },
+        {name: "Comet", image: "images/deer.png" },
+        {name: "Cupid", image: "images/deer.png" },
+        {name: "Donner", image: "images/deer.png" },
+        {name: "Blitzen", image: "images/deer.png" },
+        {name: "Rudolph", image: "images/rudolph.png" },
+        {name: "Santa Claus", image: "images/santa.png" },
+        {name: "Elf", image: "images/elf.png" },
+        {name: "Krampus", image: "images/krampus.png" },
+        {name: "Jesus Christ", image: "images/jesusc.png" },
+      //{name: "The Turkey", image: "images/turkey.webp" },
+      //{name: "aziya18", image: "images/aziya2.jpg" }
       ],
     Mythic: [
       { name: "Akuriserv (Rin)", image: "images/rin.webp" },
@@ -842,13 +973,14 @@
   const RARITIES = [
     { name: "Special", chance: 0.02},
     { name: "Mythic", chance: 0.075 },
-    { name: "Seasonal", chance: 0.000000000000000000000000005 },
+    { name: "Seasonal", chance: 0.40000000000000000000000000 },
     { name: "Legendary", chance: 0.3 },
-    { name: "Epic", chance: 1.7 },
+    { name: "Epic", chance: 1.6 },
     { name: "Rare", chance: 7.5 },
     { name: "Uncommon", chance: 15.0 },
-    { name: "Common", chance: 75.305 }
+    { name: "Common", chance: 75.005 }
   ];
+  // add .1 back to epic and .3 back to common after event.
   // ADD SEASONAL RATING BACK TO COMMON AFTER HOLIDAY AND SET CHANCE TO 0
   
   // hey bro stop peeking i see your ass.
@@ -867,7 +999,7 @@
     Rare: 100,
     Epic: 400,
     Legendary: 800,
-    Seasonal: 12128,
+    Seasonal: 1200,
     Mythic: 2400,
     Special: 8192
   };
@@ -1000,6 +1132,50 @@
   // Timestamp of when the current generation cycle started
   let nextPackAt = parseInt(localStorage.getItem("gacha_next_pack_at")) || (Date.now() + getPackIntervalMs());
 
+  // Uses local date formatted as YYYY-MM-DD
+function getTodayDateKey() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+// Helper to calculate total XP needed to jump forward `levelsToAdd` levels
+function getXPForLevelsGained(currentXP, levelsToAdd) {
+  let info = getLevelInfo(currentXP);
+  let targetLevel = info.level + levelsToAdd;
+
+  // Finish the current level first
+  let totalAdded = info.xpForNext - info.currentLevelXP;
+  let simulatedLevel = info.level + 1;
+
+  // Add full XP requirements for each subsequent level
+  while (simulatedLevel < targetLevel) {
+    totalAdded += Math.floor(100 * Math.pow(1.048, simulatedLevel - 1));
+    simulatedLevel++;
+  }
+  return totalAdded;
+}
+
+const ADVENT_REWARDS = [
+  { date: "2026-12-20", label: "Dec 20", desc: "Day 1", grant: () => { queuedPacks += 10; return "+10 Packs"; } },
+  { date: "2026-12-21", label: "Dec 21", desc: "Day 2", grant: () => { const gain = Math.min(50000, Math.floor(coins * 0.08)); coins += gain; return `+${gain.toLocaleString()} Coins`; } },
+  { date: "2026-12-22", label: "Dec 22", desc: "Day 3", grant: () => { const xpGain = getXPForLevelsGained(xp, 3); xp += xpGain; queuedPacks += 5; return "+3 Levels, +5 Packs"; } },
+  { date: "2026-12-23", label: "Dec 23", desc: "Day 4", grant: () => { const gain = Math.min(80000, Math.floor(coins * 0.10)); coins += gain; return `+${gain.toLocaleString()} Coins`; } },
+  { date: "2026-12-24", label: "Dec 24", desc: "Day 5", grant: () => { const xpGain = getXPForLevelsGained(xp, 3); xp += xpGain; queuedPacks += 5; coins += 10000; return "+3 Levels, +5 Packs, +10,000 Coins"; } },
+  { date: "2026-12-25", label: "Dec 25", desc: "Day 6", grant: () => { const xpGain = getXPForLevelsGained(xp, 5); xp += xpGain; queuedPacks += 75; return "+75 Packs, +5 Levels"; } },
+  { date: "2026-12-26", label: "Dec 26", desc: "Day 7", grant: () => { const gain = Math.min(80000, Math.floor(coins * 0.10)); coins += gain; return `+${gain.toLocaleString()} Coins`; } },
+  { date: "2026-12-27", label: "Dec 27", desc: "Day 8", grant: () => { const gain = Math.ceil(getLevelInfo(xp).xpForNext * 4); xp += gain; return `+${gain.toLocaleString()} XP`; } },
+  { date: "2026-12-28", label: "Dec 28", desc: "Day 9", grant: () => { coins += 25000; return "+25,000 Coins"; } },
+  { date: "2026-12-29", label: "Dec 29", desc: "Day 10", grant: () => { queuedPacks += 15; return "+15 Packs"; } },
+  { date: "2026-12-30", label: "Dec 30", desc: "Day 11", grant: () => { const gain = Math.ceil(getLevelInfo(xp).xpForNext * 4); xp += gain; return `+${gain.toLocaleString()} XP`; } },
+  { date: "2026-12-31", label: "Dec 31", desc: "Day 12", grant: () => { coins += 25000; return "+25,000 Coins"; } },
+  { date: "2027-01-01", label: "Jan 1",  desc: "Day 13", grant: () => { const xpGain = getXPForLevelsGained(xp, 12); xp += xpGain; queuedPacks += 24; return "+12 Levels, +24 Packs"; } }
+];
+
+let adventClaimed = JSON.parse(localStorage.getItem("gacha_advent_claimed")) || {};
+
   function saveState() {
     localStorage.setItem("gacha_collection", JSON.stringify(collection));
     localStorage.setItem("gacha_favorites", JSON.stringify(favorites));
@@ -1010,6 +1186,7 @@
     localStorage.setItem("gacha_time_upgrade", timeUpgradeLevel.toString());
     localStorage.setItem("gacha_clovers", cloverCount.toString());
     localStorage.setItem("gacha_perk_levels", JSON.stringify(perkLevels));
+    localStorage.setItem("gacha_advent_claimed", JSON.stringify(adventClaimed));
     localStorage.setItem("gacha_next_pack_at", nextPackAt.toString());
   }
 
@@ -1179,10 +1356,13 @@
   document.getElementById("btn-tab-collection").classList.toggle("active", tabName === "collection");
   document.getElementById("btn-tab-shop").classList.toggle("active", tabName === "shop");
   document.getElementById("btn-tab-progress").classList.toggle("active", tabName === "progress");
+  document.getElementById("tab-advent").style.display = tabName === "advent" ? "block" : "none";
+  document.getElementById("btn-tab-advent").classList.toggle("active", tabName === "advent");
 
   if (tabName === "collection") renderCollection();
   if (tabName === "shop") renderShop();
   if (tabName === "progress") renderPerks();
+  if (tabName === "advent") renderAdventCalendar();
 }
 
   // Purchase the next pack queue slot (4 through 10)
@@ -1692,6 +1872,104 @@
       renderPerks();
     }
   }
+
+  function claimAdventReward(dateKey) {
+  const today = getTodayDateKey();
+  if (dateKey !== today) return; // Strict check: cannot claim past or future days
+  if (adventClaimed[dateKey]) return;
+
+  const entry = ADVENT_REWARDS.find(r => r.date === dateKey);
+  if (!entry) return;
+
+  const rewardSummary = entry.grant();
+  adventClaimed[dateKey] = true;
+
+  showPackageToast(`🎁 ${entry.label} claimed! ${rewardSummary}`);
+  saveState();
+  renderAdventCalendar();
+  updateUI();
+}
+
+function renderAdventCalendar() {
+  const grid = document.getElementById("adventGrid");
+  if (!grid) return;
+
+  const today = getTodayDateKey();
+  grid.innerHTML = "";
+
+  for (const entry of ADVENT_REWARDS) {
+    const isClaimed = !!adventClaimed[entry.date];
+    const isToday = entry.date === today;
+    const isMissed = entry.date < today && !isClaimed;
+    const isFuture = entry.date > today;
+
+    const card = document.createElement("div");
+    card.className = "advent-card";
+
+    if (isClaimed) card.classList.add("claimed");
+    else if (isToday) card.classList.add("available");
+    else if (isMissed) card.classList.add("missed");
+    else card.classList.add("locked");
+
+    const dateEl = document.createElement("div");
+    dateEl.className = "advent-date";
+    dateEl.textContent = entry.label;
+
+    const rewardEl = document.createElement("div");
+    rewardEl.className = "advent-reward";
+    rewardEl.textContent = entry.desc;
+
+    const btn = document.createElement("button");
+    btn.className = "advent-btn";
+
+    if (isClaimed) {
+      btn.textContent = "Claimed";
+      btn.disabled = true;
+    } else if (isToday) {
+      btn.textContent = "Claim!";
+      btn.classList.add("claim");
+      btn.onclick = () => claimAdventReward(entry.date);
+    } else if (isMissed) {
+      btn.textContent = "Missed";
+      btn.disabled = true;
+    } else if (isFuture) {
+      btn.textContent = "Locked";
+      btn.disabled = true;
+    }
+
+    card.appendChild(dateEl);
+    card.appendChild(rewardEl);
+    card.appendChild(btn);
+    grid.appendChild(card);
+  }
+}
+
+// snow
+function startTemporarySnow(count = 60) {
+  const layer = document.getElementById("snow-layer");
+  if (!layer) return;
+
+  for (let i = 0; i < count; i++) {
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    flake.textContent = "+";
+
+    const sizePx = 10 + Math.random() * 12;
+    const fallDuration = 7 + Math.random() * 8;
+    const driftDuration = 3 + Math.random() * 3;
+    const delaySec = -(Math.random() * fallDuration);
+
+    flake.style.left = `${Math.random() * 100}%`;
+    flake.style.fontSize = `${sizePx}px`;
+    flake.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+    flake.style.animationDuration = `${fallDuration}s, ${driftDuration}s`;
+    flake.style.animationDelay = `${delaySec}s, ${delaySec}s`;
+
+    layer.appendChild(flake);
+  }
+}
+
+startTemporarySnow();
 
   // initialzie
   renderCollection();
