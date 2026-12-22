@@ -989,7 +989,7 @@
   // 2. Exact Modifier Rates
   const MODIFIERS = [
     { name: "Shiny", chance: 1 / 1024 },
-    { name: "Foil", chance: 1 / 32 },
+    { name: "Foil", chance: 1 / 128 },
     { name: "Holo", chance: 1 / 20 }
   ];
   // old foil is 128
@@ -1084,7 +1084,8 @@
   }
 
   let maxPacks = parseInt(localStorage.getItem("gacha_max_packs")) || BASE_MAX_PACKS;
-  const BASE_PACK_INTERVAL_MS = 2 * 60 * 1000; // 2:00 (120,000 ms)
+  const BASE_PACK_INTERVAL_MS = 2 * 45 * 1000; // 2:00 (120,000 ms)
+  // change 45 to 60
 
   // time reduction (-5 per each upgrade)
   const TIME_UPGRADES = [
@@ -1201,9 +1202,10 @@ let adventClaimed = JSON.parse(localStorage.getItem("gacha_advent_claimed")) || 
 
   // Calculates XP earned for a card (random value between 80% and 120% of its coins)
   function calculateCardXP(cardCoins) {
-    const multiplier = 0.8 + Math.random() * 0.4; // Random decimal from 0.80 to 1.20
+    const multiplier = 2.6 + Math.random() * 0.4; // Random decimal from 0.80 to 1.20
     return Math.round(cardCoins * multiplier);
   }
+  // change 2.6 to 0.8
 
   // Exponential level curve: Level 1->2 takes 100 XP, increasing by 25% each level
   function getLevelInfo(totalXP) {
