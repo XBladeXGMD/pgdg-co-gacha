@@ -812,7 +812,7 @@
 <div id="packageLayer"></div>
   <br>
 <div style="color: #fef9c3; font-size: 24px;">Current Holiday Bonus: </div>
-  <div style="color: #ccffcc; font-size: 32px; font-weight: bolder; ">3x XP, Packs Queue 30 seconds faster </div>
+  <div style="color: #ccffcc; font-size: 32px; font-weight: bolder; ">3x XP, Packs Queue 30 seconds faster, +0.15% chance on Seasonal Cards, +0.05% chance on Mythic Cards </div>
 <script>
   // =========================================================================
   // card pool
@@ -973,16 +973,18 @@
   // 1. Exact Rarity Rates
   const RARITIES = [
     { name: "Special", chance: 0.02},
-    { name: "Mythic", chance: 0.075 },
-    { name: "Seasonal", chance: 0.40000000000000000000000000 },
+    { name: "Mythic", chance: 0.08 },
+    { name: "Seasonal", chance: 0.55000000000000000000000000 },
     { name: "Legendary", chance: 0.3 },
     { name: "Epic", chance: 1.6 },
     { name: "Rare", chance: 7.5 },
     { name: "Uncommon", chance: 15.0 },
-    { name: "Common", chance: 75.005 }
+    { name: "Common", chance: 74.805 }
   ];
   // add .1 back to epic and .3 back to common after event.
   // ADD SEASONAL RATING BACK TO COMMON AFTER HOLIDAY AND SET CHANCE TO 0
+
+  // common +.2, seasonal -.15 mythic -.05
   
   // hey bro stop peeking i see your ass.
 
