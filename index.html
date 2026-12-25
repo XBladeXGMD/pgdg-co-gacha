@@ -669,6 +669,8 @@
 
 <div class="container">
   <h1>PGDG & Co. Gacha</h1>
+  <h2><div id="countdown">Loading...</div></h2>
+  
 <div id="snow-layer" aria-hidden="true"></div>
   <!-- Tab Switcher -->
   <div class="tabs">
@@ -781,6 +783,7 @@
         </div>
         <button id="buyCloverBtn" class="buy-btn" onclick="buyClover()">Buy (1 Coin)</button>
       </div>
+    <a href="./beta">1.5 Beta</a>
   </div>
 
 <!-- XP Progress & Perks Tab -->
@@ -970,6 +973,31 @@
   };
   // =========================================================================
 
+  // 1.5 timer
+    const targetDate = new Date("2026-12-25T22:00:00-05:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        document.getElementById("countdown").textContent = "Welcome to 1.5!";
+        clearInterval(timer);
+        return;
+      }
+
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").textContent =
+        `1.5 releases in: ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+  // 1.5 timer
+  
   // 1. Exact Rarity Rates
   const RARITIES = [
     { name: "Special", chance: 0.02},
