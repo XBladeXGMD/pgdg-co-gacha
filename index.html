@@ -1153,7 +1153,7 @@
 <br>
 <h2 style="font-weight: 10;">created by xbladexgmd with help from google gemini <a href="./changelog.html">(changelog)</a></h2>
 <div style="color: #fef9c3; font-weight: bolder;" id="versNum">
-(v1.5) 
+(v1.5.01) 
 </div>
 <a style="font-weight: lighter;" id="gameInfoToast" href="./info.html">How to Play/Help</a>
 <div style="color: #fef9c3; font-size: 24px;">Current Holiday Bonus: </div>
@@ -2587,7 +2587,7 @@ function getAbilityCardDropChance(power) {
 function rollAbilityCardRarity(power) {
   if (power < 12) return null;
   let table;
-  if (power >= 292) {
+  if (power >= 290) {
     table = [
       ["Special", 0.03], ["Mythic", 0.08], ["Legendary", 0.5],
       ["Epic", 3], ["Rare", 6], ["Uncommon", 15], ["Common", 75.39]
@@ -3328,7 +3328,20 @@ function renderAbilityCardsUI() {
     return;
   }
 
-  for (const item of abilityInventory) {
+  // Sort by rarity (Common -> Special), then alphabetically by name
+  const sortedInventory = [...abilityInventory].sort((b, a) => {
+    const infoA = getAbilityCardByKey(a.cardKey);
+    const infoB = getAbilityCardByKey(b.cardKey);
+    if (!infoA || !infoB) return 0;
+
+    const tierA = ABILITY_RARITIES.indexOf(infoA.rarity);
+    const tierB = ABILITY_RARITIES.indexOf(infoB.rarity);
+    if (tierA !== tierB) return tierA - tierB; // use (tierB - tierA) for Special -> Common
+
+    return infoA.name.localeCompare(infoB.name);
+  });
+
+  for (const item of sortedInventory) {
     const info = getAbilityCardByKey(item.cardKey);
     if (!info) continue;
     const cardTier = ABILITY_RARITIES.indexOf(info.rarity);
