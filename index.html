@@ -1157,7 +1157,7 @@
 </div>
 <a style="font-weight: lighter;" id="gameInfoToast" href="./info.html">How to Play/Help</a>
 <div style="color: #fef9c3; font-size: 24px;">Current Holiday Bonus: </div>
-  <div style="color: #ccffcc; font-size: 32px; font-weight: bolder; ">+0.15% chance on Seasonal Cards, +0.05% chance on Mythic Cards </div>
+  <div style="color: #ccffcc; font-size: 32px; font-weight: bolder; ">Packs queue 30 seconds faster</div>
 </div>
 
 <!-- Settings Modal Overlay -->
@@ -1409,13 +1409,13 @@
   // 1. Exact Rarity Rates
   const RARITIES = [
     { name: "Special", chance: 0.02},
-    { name: "Mythic", chance: 0.08 },
-    { name: "Seasonal", chance: 0.55000000000000000000000000 },
+    { name: "Mythic", chance: 0.075 },
+    { name: "Seasonal", chance: 0.4000000000000000000000000 },
     { name: "Legendary", chance: 0.3 },
     { name: "Epic", chance: 1.6 },
     { name: "Rare", chance: 7.5 },
     { name: "Uncommon", chance: 15.0 },
-    { name: "Common", chance: 74.805 }
+    { name: "Common", chance: 75.005 }
   ];
   // add .1 back to epic and .3 back to common after event.
   // ADD SEASONAL RATING BACK TO COMMON AFTER HOLIDAY AND SET CHANCE TO 0
@@ -1526,7 +1526,9 @@
   }
 
   let maxPacks = parseInt(localStorage.getItem("gacha_max_packs")) || BASE_MAX_PACKS;
-  const BASE_PACK_INTERVAL_MS = 2 * 60 * 1000; // 2:00 (120,000 ms)
+  const BASE_PACK_INTERVAL_MS = 2 * 45 * 1000; // 2:00 (120,000 ms)
+
+  // 45 -> 60
 
   // time reduction (-5 per each upgrade)
   const TIME_UPGRADES = [
