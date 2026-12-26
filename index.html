@@ -177,7 +177,7 @@
     .rarity-Rare { border-color: var(--rare); }
     .rarity-Epic { border-color: var(--epic); }
     .rarity-Legendary { border-color: var(--legendary); box-shadow: 0 0 15px rgba(214, 182, 86, 0.4); }
-    .rarity-Seasonal { border-color: var(--seasonal); box-shadow: 0 0 15px rgba(255, 141, 51, 0.4); }
+    .rarity-Seasonal { border-color: var(--seasonal); box-shadow: 0 0 15px rgba(255, 141, 51,  0.4); }
     .rarity-Mythic { border-color: var(--mythic); box-shadow: 0 0 20px rgba(234, 107, 102, 0.6); }
     .rarity-Special { border-color: var(--special); box-shadow: 0 0 20px rgba(255, 190, 239, 0.6); }
 
@@ -321,6 +321,79 @@
       color: #121217;
       border-color: #eab308;
     }
+
+    /* Full-screen dark backdrop (hidden by default) */
+.settings-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Shows the modal when toggleSettingsModal(true) adds the .open class */
+.settings-overlay.open {
+  display: flex;
+}
+
+/* Centered modal card */
+.settings-modal-content {
+  background: #1a1a24;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 24px;
+  width: 90%;
+  max-width: 400px;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.setting-group {
+  margin: 18px 0;
+  padding-top: 14px;
+  border-top: 1px solid #2c2c3a;
+}
+
+.discord-btn {
+  background: #5865F2;
+  color: #fff;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.discord-btn:hover {
+  background: #4752C4;
+}
+
+.danger-btn {
+  background: #d9383a;
+  color: #fff;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.close-modal-btn {
+  background: #2f2f3d;
+  color: #fff;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 12px;
+  cursor: pointer;
+}
 
     .del-btn {
       background: #dc2626;
@@ -514,81 +587,6 @@
       opacity: 0.85;
     }
 
-    /* Advent Calendar */
-    .advent-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 12px;
-    margin-top: 15px;
-    }
-
-    .advent-card {
-    background: #1a1a24;
-    border: 2px solid #2e2e3d;
-    border-radius: 10px;
-    padding: 14px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-    }
-
-    .advent-card.available {
-    border-color: #f5b942;
-    background: #24211a;
-    box-shadow: 0 0 12px rgba(245, 185, 66, 0.25);
-    }
-
-    .advent-card.claimed {
-    border-color: #2ecc71;
-    opacity: 0.75;
-    }
-
-    .advent-card.missed {
-    border-color: #e74c3c;
-    opacity: 0.55;
-    }
-
-    .advent-card.locked {
-    opacity: 0.6;
-    }
-
-    .advent-date {
-    font-weight: 700;
-    font-size: 1rem;
-    color: #fff;
-    }
-
-    .advent-reward {
-    font-size: 0.85rem;
-    color: #cfcfcf;
-    min-height: 36px;
-    }
-
-    .advent-btn {
-    padding: 8px 10px;
-    border-radius: 6px;
-    border: none;
-    font-weight: 600;
-    cursor: pointer;
-    }
-
-    .advent-btn.claim {
-    background: #f5b942;
-    color: #111;
-    }
-
-    .advent-btn.claim:hover {
-    background: #ffd166;
-    }
-
-    .advent-btn:disabled {
-    background: #2e2e3d;
-    color: #888;
-    cursor: not-allowed;
-    }
-
     /* Modal Popup */
     .modal {
       display: none;
@@ -614,6 +612,312 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.6);
       animation: popIn 0.25s ease-out;
     }
+    .fishing-subtabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #2e2e3d;
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    
+    .fishing-stage {
+      background: #141a29;
+      border: 1px solid #2b3a55;
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      margin-top: 12px;
+      position: relative;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .fishing-bite-alert {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #ffcc00;
+      line-height: 1;
+      text-shadow: 0 0 12px rgba(255, 204, 0, 0.7);
+    }
+
+    .fishing-last-catch {
+      font-size: 0.92rem;
+      color: #9be7ff;
+      min-height: 20px;
+      margin: 0;
+    }
+
+    .shop-section-title {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      color: #d6e4ff;
+    }
+
+    .fishing-shop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fishing-shop-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1a1a24;
+      border: 1px solid #2e2e3d;
+      border-radius: 8px;
+      padding: 10px 14px;
+      gap: 12px;
+    }
+
+    .fishing-shop-item h4 {
+      margin: 0 0 2px;
+      font-size: 0.95rem;
+    }
+
+    .fishing-shop-item p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #aaa;
+    }
+
+    .fishing-stats-bar {
+      margin-top: 20px;
+      padding: 12px 16px;
+      background: #12121a;
+      border: 1px solid #2e2e3d;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: #ddd;
+    }
+
+    .subtab-btn {
+      background: #1a1a24;
+      color: #cfcfcf;
+      border: 1px solid #2e2e3d;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .subtab-btn:hover {
+      background: #252536;
+    }
+
+    .subtab-btn.active {
+      background: #2e3b55;
+      color: #fff;
+      border-color: #4f7cff;
+    }
+
+    /* Ability Cards */
+    .ability-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .ability-slot-card {
+      background: #1a1a24;
+      border: 2px solid #2e2e3d;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ability-slot-card.unlocked {
+      border-color: #4f7cff;
+    }
+
+    .ability-slot-card h4 {
+      margin: 0;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .ability-slot-tier {
+      font-size: 0.8rem;
+      color: #9be7ff;
+    }
+
+    .ability-slot-equipped {
+      background: #12121a;
+      border: 1px dashed #3d3d52;
+      border-radius: 8px;
+      padding: 10px;
+      min-height: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.85rem;
+      color: #ccc;
+    }
+
+    .ability-inventory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .ability-inv-card {
+      background: #1a1a24;
+      border: 1px solid #2e2e3d;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ability-inv-card img {
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #111;
+    }
+
+    .ability-inv-card .ab-rarity {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .ability-inv-card .ab-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .ability-inv-card .ab-desc {
+      font-size: 0.8rem;
+      color: #bbb;
+    }
+
+    #snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 9999;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      color: #ffffff;
+      user-select: none;
+      animation-name: snowFall, snowDrift;
+      animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: infinite, infinite;
+    }
+
+      .advent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+  }
+
+  .advent-card {
+    background: #1a1a24;
+    border: 2px solid #2e2e3d;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .advent-card.available {
+    border-color: #f5b942;
+    background: #24211a;
+    box-shadow: 0 0 12px rgba(245, 185, 66, 0.25);
+  }
+
+  .advent-card.claimed {
+    border-color: #2ecc71;
+    opacity: 0.75;
+  }
+
+  .advent-card.missed {
+    border-color: #e74c3c;
+    opacity: 0.55;
+  }
+
+  .advent-card.locked {
+    opacity: 0.6;
+  }
+
+  .advent-date {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+  }
+
+  .advent-reward {
+    font-size: 0.85rem;
+    color: #cfcfcf;
+    min-height: 36px;
+  }
+
+  .advent-btn {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .advent-btn.claim {
+    background: #f5b942;
+    color: #111;
+  }
+
+  .advent-btn.claim:hover {
+    background: #ffd166;
+  }
+
+  .advent-btn:disabled {
+    background: #2e2e3d;
+    color: #888;
+    cursor: not-allowed;
+  }
+
+    @keyframes snowFall {
+      0% {
+        transform: translateY(-12px);
+      }
+      100% {
+        transform: translateY(105vh);
+      }
+    }
+
+    @keyframes snowDrift {
+      0%, 100% {
+        margin-left: 0px;
+      }
+      50% {
+        margin-left: 24px;
+      }
+    }
     .close-btn {
       position: absolute;
       top: 10px;
@@ -627,51 +931,17 @@
     }
     .close-btn:hover { color: #fff; transform: none; }
     .modal-count { font-size: 0.9rem; color: #a3a3a3; font-weight: 600; }
-
-    #snow-layer {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        overflow: hidden;
-        z-index: 9999;
-        }
-
-    .snowflake {
-        position: absolute;
-        top: -12px;
-        color: #ffffff;
-        user-select: none;
-        animation-name: snowFall, snowDrift;
-        animation-timing-function: linear, ease-in-out;
-        animation-iteration-count: infinite, infinite;
-        }
-
-        @keyframes snowFall {
-        0% {
-            transform: translateY(-12px);
-        }
-        100% {
-            transform: translateY(105vh);
-        }
-        }
-
-        @keyframes snowDrift {
-        0%, 100% {
-            margin-left: 0px;
-        }
-        50% {
-            margin-left: 24px;
-        }
-    }
   </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
-<div class="container">
-  <h1>PGDG & Co. Gacha</h1>
-  <h2><div id="countdown">Loading...</div></h2>
-  
-<div id="snow-layer" aria-hidden="true"></div>
+<div class="container"> 
+  <h1>PGDG & Co. Gacha</h1> 
+
+  <div id="snow-layer" aria-hidden="true"></div>
+
   <!-- Tab Switcher -->
   <div class="tabs">
     <button id="btn-tab-pull" class="tab-btn active" onclick="switchTab('pull')">🎴 Open Packs</button>
@@ -683,6 +953,9 @@
       📈 XP Progress
       <span id="perkTokenBadge" class="perk-badge hidden">0</span>
     </button>
+   <!-- <button id="openSettingsBtn" onclick="toggleSettingsModal(true)">⚙️ Settings</button> -->
+    <!--setting (not added yet)-->
+    <button id="btn-tab-fishing" class="tab-btn locked" onclick="switchTab('fishing')">🔒 Fishing</button>
     <button id="btn-tab-advent" class="tab-btn" onclick="switchTab('advent')">🎁 Advent</button>
   </div>
 
@@ -770,9 +1043,9 @@
       <div class="shop-item" style="margin-top: 1rem;">
         <div class="shop-item-info">
           <h3>🎴 +1 Pack</h3>
-          <p id="buyPackDesc">UNAVAILABLE DUE TO COIN REWORK, WILL RETURN IN 1.5</p>
+          <p id="buyPackDesc">Can't wait for another pack? Buy one more!</p>
         </div>
-        <button id="buyPackBtn" class="buy-btn" onclick="buyPack()">UNAVAILABLE DUE TO COIN REWORK, WILL RETURN IN 1.5</button>
+        <button id="buyPackBtn" class="buy-btn" onclick="buyPack()">Buy (1,500 Coins)</button>
       </div>
 
       <!-- Four-Leaf Clover Placebo Item (Add inside #tab-shop) -->
@@ -783,7 +1056,15 @@
         </div>
         <button id="buyCloverBtn" class="buy-btn" onclick="buyClover()">Buy (1 Coin)</button>
       </div>
-    <a href="./beta">1.5 Beta</a>
+<br>
+      <div class="shop-item">
+        <div class="shop-item-info">
+          <h3 id="fishingLicenseTitle">🎣 Fishing License</h3>
+          <p id="fishingLicenseDesc">Unlocks fishing (must be level 60)</p>
+        </div>
+       <button id="buyFishingLicenseBtn" class="buy-btn" onclick="buyFishingLicense()">Locked (Lvl 60)</button>
+      </div>
+      <a href="./beta">1.5 Beta</a>
   </div>
 
 <!-- XP Progress & Perks Tab -->
@@ -793,7 +1074,68 @@
       <div id="perkList" class="perk-list"></div>
     </div>
 
-    <div id="tab-advent" style="display: none;">
+    <div id="tab-fishing" style="display: none;">
+  <div class="fishing-subtabs">
+    <button id="btn-subtab-fishing" class="subtab-btn active" onclick="switchFishingSubTab('fishing')">🎣 Fishing</button>
+    <button id="btn-subtab-fishing-shop" class="subtab-btn" onclick="switchFishingSubTab('fishing-shop')">🛒 Fishing Shop</button>
+    <button id="btn-subtab-ability-cards" class="subtab-btn" onclick="switchFishingSubTab('ability-cards')">🃏 Ability Cards</button>
+  </div>
+
+  <!-- Sub-tab 1: Fishing -->
+  <div id="subtab-fishing" class="fishing-subtab-panel">
+    <h2>🎣 Fishing</h2>
+    <p id="fishingPowerDisplay" style="color: #7cc4ff; font-weight: 700;">Fishing Power: 1</p>
+
+    <div class="fishing-stage">
+      <div id="fishingBiteAlert" class="fishing-bite-alert" style="display: none;">!</div>
+      <p id="fishingStatusText" style="color: #ccc;">fish....</p>
+      <button id="fishingActionBtn" class="buy-btn" onclick="handleFishingAction()">Cast Line</button>
+      <p id="fishingLastCatch" class="fishing-last-catch"></p>
+    </div>
+  </div>
+
+  <!-- Sub-tab 2: Fishing Shop -->
+  <div id="subtab-fishing-shop" class="fishing-subtab-panel" style="display: none;">
+    <h2>🛒 Fishing Shop</h2>
+
+    <h3 class="shop-section-title">🪱 Bait</h3>
+    <div id="fishingShopBait" class="fishing-shop-list"></div>
+
+    <h3 class="shop-section-title">🎣 Fishing Poles</h3>
+    <div id="fishingShopPoles" class="fishing-shop-list"></div>
+
+    <h3 class="shop-section-title">🎈 Bobbers</h3>
+    <div id="fishingShopBobbers" class="fishing-shop-list"></div>
+
+    <h3 class="shop-section-title">🧰 Fishing Gear</h3>
+    <div id="fishingShopGear" class="fishing-shop-list"></div>
+  </div>
+
+  <!-- Sub-tab 3: Ability Cards -->
+<div id="subtab-ability-cards" class="fishing-subtab-panel" style="display: none;">
+  <h2>🃏 Ability Cards</h2>
+  <p style="color: #aaa;">Equip ability cards to aid you in pulling cards.</p>
+
+  <h3 class="shop-section-title">Active Slots</h3>
+  <div id="abilitySlotsContainer" class="ability-slots-grid"></div>
+
+  <h3 class="shop-section-title">Active Total Boosts</h3>
+  <div id="abilityActiveBoosts" class="fishing-stats-bar" style="margin-top: 8px; justify-content: flex-start; gap: 18px;"></div>
+
+  <h3 class="shop-section-title">Ability Card Collection</h3>
+  <div id="abilityInventoryGrid" class="ability-inventory-grid"></div>
+</div>
+
+  <!-- Persistent Bottom Bar (visible in all 3 sub-tabs) -->
+  <div class="fishing-stats-bar">
+    <span>🪙 Coins: <strong id="fishBarCoins">0</strong></span>
+    <span>✨ XP: <strong id="fishBarXP">0</strong></span>
+    <span>🐚 Seashells: <strong id="fishBarSeashells">0</strong></span>
+    <span>🪱 Bait: <strong id="fishBarBait">0</strong></span>
+  </div>
+</div>
+
+<div id="tab-advent" style="display: none;">
         <h2>🎁 Advent Calendar (Dec 20, 2026 – Jan 1, 2027)</h2>
         <p style="color: #aaa;">get you some goodies every day. missed days cannot be claimed.</p>
         <div id="adventGrid" class="advent-grid"></div>
@@ -809,14 +1151,102 @@
   </div>
 </div>
 <br>
-<h2>created by xbladexgmd with help from google gemini <a href="./changelog.html">(changelog)</a></h2>
-(v1.4.2) (merry christmas) <a id="gameInfoToast" href="./info.html">How to Play/Help</a>
+<h2 style="font-weight: 10;">created by xbladexgmd with help from google gemini <a href="./changelog.html">(changelog)</a></h2>
+<div style="color: #fef9c3; font-weight: bolder;" id="versNum">
+(v1.5) 
 </div>
-<div id="packageLayer"></div>
-  <br>
+<a style="font-weight: lighter;" id="gameInfoToast" href="./info.html">How to Play/Help</a>
 <div style="color: #fef9c3; font-size: 24px;">Current Holiday Bonus: </div>
-  <div style="color: #ccffcc; font-size: 32px; font-weight: bolder; ">3x XP, Packs Queue 30 seconds faster, +0.15% chance on Seasonal Cards, +0.05% chance on Mythic Cards </div>
+  <div style="color: #ccffcc; font-size: 32px; font-weight: bolder; ">+0.15% chance on Seasonal Cards, +0.05% chance on Mythic Cards </div>
+</div>
+
+<!-- Settings Modal Overlay -->
+<div id="settingsModalOverlay" class="settings-overlay" onclick="handleOverlayClick(event)">
+  <div class="settings-modal-content">
+    <h2>⚙️ Settings & Account</h2>
+    
+    <div class="setting-group">
+      <h3>Discord Account</h3>
+      <p id="accountStatusText">Not logged in (Playing locally)</p>
+      <!-- Discord Login Button -->
+      <button id="discordLoginBtn" class="discord-btn" onclick="loginWithDiscord()">
+        🔗 Link / Login with Discord
+      </button>
+    </div>
+
+    <div class="setting-group">
+      <h3>Data Management</h3>
+      <button onclick="clearCollection()" class="danger-btn">Clear Collection</button>
+    </div>
+
+    <button onclick="toggleSettingsModal(false)" class="close-modal-btn">Close</button>
+  </div>
+</div>
+
 <script>
+  // Initialize Supabase correctly using the global 'supabase' object
+  const SUPABASE_URL = "https://pmwknsjsfvfgkmqzvsvd.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_shPGZei4BM4jFxAll-fMPg_JvWRRREyW";
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  let currentUser = null;
+
+  // Function to trigger Discord Login popup
+  async function loginWithDiscord() {
+  const { data, error } = await supabaseClient.auth.signInWithOAuth({
+    provider: 'discord',
+    options: {
+      redirectTo: window.location.origin + window.location.pathname
+    }
+  });
+  if (error) console.error("Login error:", error.message);
+}
+
+  // Function to log out
+  async function logoutUser() {
+    await supabaseClient.auth.signOut();
+    localStorage.clear();
+    location.reload();
+  }
+
+  async function saveState() {
+    // Local backup
+    localStorage.setItem("gacha_collection", JSON.stringify(collection));
+    localStorage.setItem("gacha_coins", coins.toString());
+    localStorage.setItem("gacha_xp", xp.toString());
+    localStorage.setItem("gacha_favorites", JSON.stringify(favorites));
+    localStorage.setItem("gacha_packs", queuedPacks.toString());
+    localStorage.setItem("gacha_max_packs", maxPacks.toString());
+    localStorage.setItem("gacha_time_upgrade", timeUpgradeLevel.toString());
+    localStorage.setItem("gacha_clovers", cloverCount.toString());
+    localStorage.setItem("gacha_perk_levels", JSON.stringify(perkLevels));
+    localStorage.setItem("gacha_next_pack_at", nextPackAt.toString());
+    localStorage.setItem("gacha_fishing_license", hasFishingLicense.toString());
+    localStorage.setItem("gacha_advent_claimed", JSON.stringify(adventClaimed));
+
+    // If logged in, push to Supabase database using supabaseClient
+    if (currentUser) {
+      const gameState = {
+        collection,
+        favorites,
+        coins,
+        xp,
+        queuedPacks,
+        maxPacks,
+        timeUpgradeLevel,
+        cloverCount,
+        perkLevels,
+        nextPackAt,
+        hasFishingLicense
+      };
+
+      await supabaseClient
+        .from('user_saves')
+        .update({ game_data: gameState, updated_at: new Date() })
+        .eq('discord_id', currentUser.id);
+    }
+  }
+
   // =========================================================================
   // card pool
   // template { name: "", image: "images/.webp" },
@@ -847,7 +1277,7 @@
       { name: "toast", image: "images/toast.webp" },
       { name: "Zirk", image: "images/zirk.webp" },
       { name: "SILVER062", image: "images/silver.webp" },
-      { name: "Emerald1", image: "images/emerald1.webp" },
+      { name: "Emerald1", image: "images/emerald1.png" },
       { name: "Kaito (that1blade)", image: "images/kaito.webp" },
       { name: "Blake Tonotia", image: "images/bt.webp" },
       { name: "Asteria", image: "images/asteria.webp" },
@@ -926,6 +1356,7 @@
       { name: "Superomarking", image: "images/supero.webp" },
       { name: "youngs", image: "images/tuoyu.webp" },
       { name: "f1regek", image: "images/f1regek.webp" },
+      { name: "Google Gemini", image: "images/gemini.webp" },
       { name: "Lyth (Deep)", image: "images/lyth.webp" }
     ],
     Legendary: [
@@ -934,6 +1365,7 @@
       { name: "voicechatping", image: "images/voice.webp" },
       { name: "YeckGrinding", image: "images/yeck.webp" },
       { name: "cool communist", image: "images/coolcommunist.jpg" },
+      { name: "yuri", image: "images/yuri.jpg" },
       { name: "Xplode09", image: "images/xplode.webp" }
     ],
     Seasonal: [
@@ -973,31 +1405,7 @@
   };
   // =========================================================================
 
-  // 1.5 timer
-    const targetDate = new Date("2026-12-25T22:00:00-05:00").getTime();
 
-    function updateCountdown() {
-      const now = Date.now();
-      const distance = targetDate - now;
-
-      if (distance <= 0) {
-        document.getElementById("countdown").textContent = "Welcome to 1.5!";
-        clearInterval(timer);
-        return;
-      }
-
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      document.getElementById("countdown").textContent =
-        `1.5 releases in: ${hours}h ${minutes}m ${seconds}s`;
-    }
-
-    updateCountdown();
-    const timer = setInterval(updateCountdown, 1000);
-  // 1.5 timer
-  
   // 1. Exact Rarity Rates
   const RARITIES = [
     { name: "Special", chance: 0.02},
@@ -1031,7 +1439,7 @@
     Rare: 100,
     Epic: 400,
     Legendary: 800,
-    Seasonal: 1200,
+    Seasonal: 1500,
     Mythic: 2400,
     Special: 8192
   };
@@ -1048,8 +1456,12 @@
   const ABSOLUTE_MAX_PACKS = 10;
   const SHOP_UNLOCK_LEVEL = 15;
   
-  const PACK_SHOP_COST = 69100009000999999991200;
+  const PACK_SHOP_COST = 1200;
   let cloverCount = parseInt(localStorage.getItem("gacha_clovers")) || 0;
+
+  const FISHING_LICENSE_COST = 50000;
+  const FISHING_UNLOCK_LEVEL = 60;
+  let hasFishingLicense = localStorage.getItem("gacha_fishing_license") === "true";
 
   // Exact coin cost to unlock each respective slot (4 through 10)
   const SLOT_COSTS = {
@@ -1114,17 +1526,16 @@
   }
 
   let maxPacks = parseInt(localStorage.getItem("gacha_max_packs")) || BASE_MAX_PACKS;
-  const BASE_PACK_INTERVAL_MS = 2 * 45 * 1000; // 2:00 (120,000 ms)
-  // change 45 to 60
+  const BASE_PACK_INTERVAL_MS = 2 * 60 * 1000; // 2:00 (120,000 ms)
 
   // time reduction (-5 per each upgrade)
   const TIME_UPGRADES = [
-    { name: "Time Reduction I",   cost: 10000, reqLevel: 24 },
-    { name: "Time Reduction II",  cost: 15000, reqLevel: 30 },
-    { name: "Time Reduction III", cost: 20000, reqLevel: 36 },
-    { name: "Time Reduction IV",  cost: 30000, reqLevel: 42 },
-    { name: "Time Reduction V",   cost: 50000, reqLevel: 54 },
-    { name: "Time Reduction VI",  cost: 80000, reqLevel: 68 }
+    { name: "Time Reduction I",   cost: 10000, reqLevel: 30 },
+    { name: "Time Reduction II",  cost: 15000, reqLevel: 40 },
+    { name: "Time Reduction III", cost: 20000, reqLevel: 50 },
+    { name: "Time Reduction IV",  cost: 30000, reqLevel: 65 },
+    { name: "Time Reduction V",   cost: 50000, reqLevel: 80 },
+    { name: "Time Reduction VI",  cost: 80000, reqLevel: 100 }
   ];
 
   // Saved upgrade level (0 = none bought, up to 6 = Time Reduction VI bought)
@@ -1133,6 +1544,9 @@
   // Returns the current pack interval in milliseconds based on upgrades owned
   function getPackIntervalMs() {
     return BASE_PACK_INTERVAL_MS - (timeUpgradeLevel * 5000);
+    const abBoosts = getEquippedAbilityBoosts();
+    const baseMs = BASE_PACK_INTERVAL_MS - (timeUpgradeLevel * 5000);
+    return Math.max(5000, baseMs - (abBoosts.queue_seconds * 1000));
   }
   // deprecated
   const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='%2314141a'/><text x='50%' y='55%' font-size='40' text-anchor='middle' fill='%23555'>?</text></svg>";
@@ -1209,20 +1623,6 @@ const ADVENT_REWARDS = [
 
 let adventClaimed = JSON.parse(localStorage.getItem("gacha_advent_claimed")) || {};
 
-  function saveState() {
-    localStorage.setItem("gacha_collection", JSON.stringify(collection));
-    localStorage.setItem("gacha_favorites", JSON.stringify(favorites));
-    localStorage.setItem("gacha_coins", coins.toString());
-    localStorage.setItem("gacha_xp", xp.toString());
-    localStorage.setItem("gacha_packs", queuedPacks.toString());
-    localStorage.setItem("gacha_max_packs", maxPacks.toString());
-    localStorage.setItem("gacha_time_upgrade", timeUpgradeLevel.toString());
-    localStorage.setItem("gacha_clovers", cloverCount.toString());
-    localStorage.setItem("gacha_perk_levels", JSON.stringify(perkLevels));
-    localStorage.setItem("gacha_advent_claimed", JSON.stringify(adventClaimed));
-    localStorage.setItem("gacha_next_pack_at", nextPackAt.toString());
-  }
-
   // [NEW JS] Calculates coins earned for a single pulled card
   function calculateCardCoins(rarity, modifier) {
     const base = COIN_VALUES[rarity] || 0;
@@ -1232,10 +1632,9 @@ let adventClaimed = JSON.parse(localStorage.getItem("gacha_advent_claimed")) || 
 
   // Calculates XP earned for a card (random value between 80% and 120% of its coins)
   function calculateCardXP(cardCoins) {
-    const multiplier = 2.6 + Math.random() * 0.4; // Random decimal from 0.80 to 1.20
+    const multiplier = 0.8 + Math.random() * 0.4; // Random decimal from 0.80 to 1.20
     return Math.round(cardCoins * multiplier);
   }
-  // change 2.6 to 0.8
 
   // Exponential level curve: Level 1->2 takes 100 XP, increasing by 25% each level
   function getLevelInfo(totalXP) {
@@ -1301,6 +1700,8 @@ let adventClaimed = JSON.parse(localStorage.getItem("gacha_advent_claimed")) || 
   }
 
   function openPack() {
+    if (isPullPaused()) return;
+
     syncPackQueue();
     if (queuedPacks <= 0) return;
 
@@ -1321,21 +1722,33 @@ let adventClaimed = JSON.parse(localStorage.getItem("gacha_advent_claimed")) || 
     display.innerHTML = "";
     let earnedThisPack = 0;
     let earnedXPThisPack = 0;
+    let pulledHighRarity = null;
 
     for (let i = 0; i < 3; i++) {
       let chosenRarity = rollRarity();
       let candidates = (CARD_POOL[chosenRarity] || []).map(p => ({ ...p, rarity: chosenRarity }));
 
+      if (chosenRarity === "Mythic" || chosenRarity === "Special") {
+      pulledHighRarity = chosenRarity === "Special" ? "Special" : (pulledHighRarity || "Mythic");
+      }
+
       if (candidates.length === 0) {
         candidates = allCards;
       }
+
+      if (pulledHighRarity) {
+        playRarityPullSound(pulledHighRarity);
+        triggerPullPause(3);
+      }
+
 
       const person = candidates[Math.floor(Math.random() * candidates.length)];
       const modifier = rollModifier();
 
       // award coins for this card
-      const xpMultiplier = 1 + ((perkLevels.pullingProficiency || 0) * 0.02);
-      const coinMultiplier = 1 + ((perkLevels.potOfGold || 0) * 0.02);
+      const abBoosts = getEquippedAbilityBoosts();
+      const xpMultiplier = (1 + ((perkLevels.pullingProficiency || 0) * 0.02)) * (1 + (abBoosts.xp_pct / 100));
+      const coinMultiplier = (1 + ((perkLevels.potOfGold || 0) * 0.02)) * (1 + (abBoosts.coin_pct / 100));
       const cardCoins = Math.ceil(calculateCardCoins(person.rarity, modifier) * coinMultiplier);
       const cardXP = Math.ceil(calculateCardXP(cardCoins) * xpMultiplier);
       coins += cardCoins;
@@ -1381,21 +1794,30 @@ let adventClaimed = JSON.parse(localStorage.getItem("gacha_advent_claimed")) || 
     }
   }
 
+  if (tabName === "fishing" && !hasFishingLicense) {
+    alert(`Purchase the Fishing License in the Shop to unlock Fishing! (Req. Level ${FISHING_UNLOCK_LEVEL} & ${FISHING_LICENSE_COST.toLocaleString()} Coins)`);
+    return;
+  }
+
   document.getElementById("tab-pull").style.display = tabName === "pull" ? "block" : "none";
   document.getElementById("tab-collection").style.display = tabName === "collection" ? "block" : "none";
   document.getElementById("tab-shop").style.display = tabName === "shop" ? "block" : "none";
   document.getElementById("tab-progress").style.display = tabName === "progress" ? "block" : "none";
+  document.getElementById("tab-fishing").style.display = tabName === "fishing" ? "block" : "none";
 
   document.getElementById("btn-tab-pull").classList.toggle("active", tabName === "pull");
   document.getElementById("btn-tab-collection").classList.toggle("active", tabName === "collection");
   document.getElementById("btn-tab-shop").classList.toggle("active", tabName === "shop");
   document.getElementById("btn-tab-progress").classList.toggle("active", tabName === "progress");
+  document.getElementById("btn-tab-fishing").classList.toggle("active", tabName === "fishing");
+
   document.getElementById("tab-advent").style.display = tabName === "advent" ? "block" : "none";
   document.getElementById("btn-tab-advent").classList.toggle("active", tabName === "advent");
 
   if (tabName === "collection") renderCollection();
   if (tabName === "shop") renderShop();
   if (tabName === "progress") renderPerks();
+  if (tabName === "fishing") renderFishingUI();
   if (tabName === "advent") renderAdventCalendar();
 }
 
@@ -1416,6 +1838,7 @@ let adventClaimed = JSON.parse(localStorage.getItem("gacha_advent_claimed")) || 
 
     saveState();
     renderShop();
+    renderFishingUI();
     updateUI();
   }
 
@@ -1470,6 +1893,18 @@ let adventClaimed = JSON.parse(localStorage.getItem("gacha_advent_claimed")) || 
     renderShop();
     updateUI();
   }
+
+  function buyFishingLicense() {
+  const playerLevel = getLevelInfo(xp).level;
+  if (hasFishingLicense || playerLevel < FISHING_UNLOCK_LEVEL || coins < FISHING_LICENSE_COST) return;
+
+  coins -= FISHING_LICENSE_COST;
+  hasFishingLicense = true;
+
+  saveState();
+  renderShop();
+  updateUI();
+}
 
   function buyPerk(perkId) {
     const perk = PERK_CONFIG.find(p => p.id === perkId);
@@ -1604,6 +2039,24 @@ let adventClaimed = JSON.parse(localStorage.getItem("gacha_advent_claimed")) || 
     document.getElementById("cloverDesc").textContent =
       `Increases luck by 1*10^-100%. Buy as many as you deem necessary. (Owned: ${cloverCount.toLocaleString()})`;
     document.getElementById("buyCloverBtn").disabled = coins < 1;
+
+    const fishingBtnEl = document.getElementById("buyFishingLicenseBtn");
+const fishingDescEl = document.getElementById("fishingLicenseDesc");
+const playerLevel = getLevelInfo(xp).level;
+
+  if (hasFishingLicense) {
+     fishingDescEl.textContent = "Unlocks the Fishing tab and minigame (Owned).";
+     fishingBtnEl.textContent = "Purchased";
+     fishingBtnEl.disabled = true;
+    } else if (playerLevel < FISHING_UNLOCK_LEVEL) {
+     fishingDescEl.textContent = `Unlocks the Fishing tab and minigame (Req. Level ${FISHING_UNLOCK_LEVEL}).`;
+     fishingBtnEl.textContent = `Locked (Lvl ${FISHING_UNLOCK_LEVEL})`;
+     fishingBtnEl.disabled = true;
+    } else {
+      fishingDescEl.textContent = "Unlocks the Fishing tab and minigame.";
+      fishingBtnEl.textContent = `Buy (${FISHING_LICENSE_COST.toLocaleString()} Coins)`;
+      fishingBtnEl.disabled = coins < FISHING_LICENSE_COST;
+    }
   }
 
   
@@ -1828,10 +2281,11 @@ let adventClaimed = JSON.parse(localStorage.getItem("gacha_advent_claimed")) || 
   function scheduleNextPackage() {
     const baseDelayMs = (450 + Math.floor(Math.random() * 451)) * 1000;
 
+    const abBoosts = getEquippedAbilityBoosts();
     const deliveryLvl = perkLevels.deliveryMastery || 0;
     const deliveryMultiplier = Math.max(0.2, 1 - (deliveryLvl * 0.02));
-
-    const delayMs = Math.max(10000, Math.round(baseDelayMs * deliveryMultiplier));
+    const abilityPkgMultiplier = Math.max(0.2, 1 - (abBoosts.package_pct / 100));
+    const delayMs = Math.max(10000, Math.round(baseDelayMs * deliveryMultiplier * abilityPkgMultiplier));
 
     setTimeout(() => {
       spawnRewardPackage();
@@ -1904,6 +2358,20 @@ let adventClaimed = JSON.parse(localStorage.getItem("gacha_advent_claimed")) || 
 
     if (document.getElementById("tab-progress")?.style.display === "block") {
       renderPerks();
+    }
+
+    const fishingTabBtn = document.getElementById("btn-tab-fishing");
+    if (fishingTabBtn) {
+      if (hasFishingLicense) {
+        fishingTabBtn.classList.remove("locked");
+       fishingTabBtn.textContent = "🎣 Fishing";
+      } else {
+       fishingTabBtn.classList.add("locked");
+       fishingTabBtn.textContent = "🔒 Fishing";
+      }
+    }
+    if (isPullPaused()) {
+      updatePullCooldownUI();
     }
   }
 
@@ -1978,6 +2446,923 @@ function renderAdventCalendar() {
   }
 }
 
+  // Open or close the settings menu modal
+  // Settings modal helper functions
+  function toggleSettingsModal(isOpen) {
+    const overlay = document.getElementById("settingsModalOverlay");
+    if (overlay) {
+      overlay.classList.toggle("open", isOpen);
+    }
+  }
+
+  function handleOverlayClick(event) {
+    if (event.target.id === "settingsModalOverlay") {
+      toggleSettingsModal(false);
+    }
+  }
+
+  async function loadUserCloudData(session) {
+    currentUser = session.user;
+    const meta = currentUser.user_metadata || {};
+    const displayName = meta.full_name || meta.name || "Discord User";
+
+    document.getElementById("accountStatusText").textContent = `Logged in as: ${displayName}`;
+    document.getElementById("discordLoginBtn").textContent = "🔓 Log Out";
+    document.getElementById("discordLoginBtn").onclick = logoutUser;
+
+    try {
+      const { data, error } = await supabaseClient
+        .from('user_saves')
+        .select('game_data')
+        .eq('discord_id', currentUser.id)
+        .single();
+
+      if (data && data.game_data && Object.keys(data.game_data).length > 0) {
+        collection = data.game_data.collection || {};
+        favorites = data.game_data.favorites || {};
+        coins = data.game_data.coins || 0;
+        xp = data.game_data.xp || 0;
+        queuedPacks = data.game_data.queuedPacks ?? 1;
+        maxPacks = data.game_data.maxPacks || 3;
+        timeUpgradeLevel = data.game_data.timeUpgradeLevel || 0;
+        cloverCount = data.game_data.cloverCount || 0;
+        perkLevels = data.game_data.perkLevels || { pullingProficiency: 0, potOfGold: 0, deliveryMastery: 0 };
+        nextPackAt = data.game_data.nextPackAt || (Date.now() + getPackIntervalMs());
+        hasFishingLicense = !!data.game_data.hasFishingLicense;
+      } else {
+        await supabaseClient.from('user_saves').insert([
+          { discord_id: currentUser.id, username: displayName, game_data: {} }
+        ]);
+      }
+    } catch (err) {
+      console.warn("Cloud load error:", err);
+    } finally {
+      renderCollection();
+      updateUI();
+    }
+  }
+
+  // Initialize Game Session cleanly (using ONLY onAuthStateChange to let the SDK parse URL tokens safely)
+  function initGameSession() {
+    supabaseClient.auth.onAuthStateChange(async (event, session) => {
+      if (session) {
+        console.error("poopy fuck");
+        await loadUserCloudData(session);
+      } else if (event === 'SIGNED_OUT') {
+        currentUser = null;
+        renderCollection();
+        renderFishingUI();
+        updateUI();
+      }
+    });
+
+    // Fallback check if already initialized without a redirect event
+    supabaseClient.auth.getSession().then(({ data: { session } }) => {
+      if (!session) {
+        renderCollection();
+        updateUI();
+      }
+    });
+  }
+
+  function switchFishingSubTab(subTabName) {
+  document.getElementById("subtab-fishing").style.display = subTabName === "fishing" ? "block" : "none";
+  document.getElementById("subtab-fishing-shop").style.display = subTabName === "fishing-shop" ? "block" : "none";
+  document.getElementById("subtab-ability-cards").style.display = subTabName === "ability-cards" ? "block" : "none";
+
+  document.getElementById("btn-subtab-fishing").classList.toggle("active", subTabName === "fishing");
+  document.getElementById("btn-subtab-fishing-shop").classList.toggle("active", subTabName === "fishing-shop");
+  document.getElementById("btn-subtab-ability-cards").classList.toggle("active", subTabName === "ability-cards");
+  renderFishingUI();
+  }
+
+// =========================================================================
+// FISHING CONFIG
+// =========================================================================
+const FISHING_BAITS = [
+  { id: "worm", name: "Worm", power: 1, currency: "coins", cost: 1000 },
+  { id: "anchovy", name: "Anchovy", power: 8, currency: "seashells", cost: 10 },
+  { id: "redButterfly", name: "Red Butterfly", power: 20, currency: "seashells", cost: 50 },
+  { id: "nightcrawler", name: "Nightcrawler", power: 35, currency: "seashells", cost: 200 },
+  { id: "minnow", name: "Minnow", power: 45, currency: "seashells", cost: 500 },
+  { id: "purpleButterfly", name: "Purple Butterfly", power: 55, currency: "seashells", cost: 800 }
+];
+
+const FISHING_POLES = [
+  { id: "basic", name: "Basic Fishing Pole", power: 1, cost: 0 },
+  { id: "novice", name: "Novice Fishing Pole", power: 10, cost: 200 },
+  { id: "refurbished", name: "Refurbished Fishing Pole", power: 20, cost: 500 },
+  { id: "professional", name: "Professional Fishing Pole", power: 50, cost: 2000 },
+  { id: "prismatic", name: "Prismatic Fishing Pole", power: 100, cost: 10000 },
+  { id: "kaleidoscope", name: 'The "Kaleidoscope"', power: 200, cost: 40000 }
+];
+
+const FISHING_BOBBERS = [
+  { id: "red", name: "Red Bobber", power: 2, cost: 20 },
+  { id: "yellow", name: "Yellow Bobber", power: 8, cost: 80 },
+  { id: "neon", name: "Neon Bobber", power: 12, cost: 300 },
+  { id: "rainbow", name: "Rainbow Bobber", power: 20, cost: 1000 },
+  { id: "fluorescent", name: "Fluorescent Bobber", power: 40, cost: 5000 }
+];
+
+const FISHING_GEAR = [
+  { id: "gloves", name: "Fishing Gloves", power: 1, cost: 10 },
+  { id: "sunglasses", name: "Sunglasses", power: 1, cost: 20 },
+  { id: "hat", name: "Fishing Hat", power: 1, cost: 30 },
+  { id: "clover", name: "Fishing Clover", power: 1, cost: 77 },
+  { id: "polishedHook", name: "Polished Hook", power: 1, cost: 100 }
+];
+
+// Ability Card Drop Chance & Rarity Tables based on Fishing Power
+function getAbilityCardDropChance(power) {
+  if (power >= 300) return 33;
+  if (power >= 200) return 20;
+  if (power >= 150) return 15;
+  if (power >= 100) return 12;
+  if (power >= 50) return 8;
+  if (power >= 12) return 5;
+  return 0;
+}
+
+function rollAbilityCardRarity(power) {
+  if (power < 12) return null;
+  let table;
+  if (power >= 292) {
+    table = [
+      ["Special", 0.03], ["Mythic", 0.08], ["Legendary", 0.5],
+      ["Epic", 3], ["Rare", 6], ["Uncommon", 15], ["Common", 75.39]
+    ];
+  } else if (power >= 236) {
+    table = [
+      ["Mythic", 0.08], ["Legendary", 0.5],
+      ["Epic", 3], ["Rare", 6], ["Uncommon", 15], ["Common", 75.42]
+    ];
+  } else if (power >= 174) {
+    table = [
+      ["Legendary", 0.5],
+      ["Epic", 3], ["Rare", 6], ["Uncommon", 15], ["Common", 75.5]
+    ];
+  } else if (power >= 102) {
+    table = [
+      ["Epic", 3], ["Rare", 6], ["Uncommon", 15], ["Common", 76]
+    ];
+  } else if (power >= 54) {
+    table = [
+      ["Rare", 6], ["Uncommon", 15], ["Common", 79]
+    ];
+  } else if (power >= 32) {
+    table = [
+      ["Uncommon", 15], ["Common", 85]
+    ];
+  } else {
+    table = [["Common", 100]];
+  }
+
+  const roll = Math.random() * 100;
+  let cumulative = 0;
+  for (const [rarity, chance] of table) {
+    cumulative += chance;
+    if (roll < cumulative) return rarity;
+  }
+  return "Common";
+}
+
+// =========================================================================
+// FISHING STATE (localStorage)
+// =========================================================================
+let seashells = parseInt(localStorage.getItem("gacha_seashells")) || 0;
+let fishingBaitCounts = JSON.parse(localStorage.getItem("gacha_fishing_baits")) || {};
+let fishingPoleIndex = parseInt(localStorage.getItem("gacha_fishing_pole_idx")) || 0; // 0 = Basic Fishing Pole
+let ownedBobbers = JSON.parse(localStorage.getItem("gacha_fishing_bobbers")) || {};
+let ownedFishingGear = JSON.parse(localStorage.getItem("gacha_fishing_gear")) || {};
+let abilityCardDrops = JSON.parse(localStorage.getItem("gacha_ability_card_drops")) || {};
+
+function saveFishingState() {
+  localStorage.setItem("gacha_seashells", seashells.toString());
+  localStorage.setItem("gacha_fishing_baits", JSON.stringify(fishingBaitCounts));
+  localStorage.setItem("gacha_fishing_pole_idx", fishingPoleIndex.toString());
+  localStorage.setItem("gacha_fishing_bobbers", JSON.stringify(ownedBobbers));
+  localStorage.setItem("gacha_fishing_gear", JSON.stringify(ownedFishingGear));
+  localStorage.setItem("gacha_ability_card_drops", JSON.stringify(abilityCardDrops));
+}
+
+// =========================================================================
+// FISHING CALCULATIONS
+// =========================================================================
+function getTotalBaitCount() {
+  return Object.values(fishingBaitCounts).reduce((sum, n) => sum + (n || 0), 0);
+}
+
+function getStrongestBait() {
+  for (let i = FISHING_BAITS.length - 1; i >= 0; i--) {
+    const bait = FISHING_BAITS[i];
+    if ((fishingBaitCounts[bait.id] || 0) > 0) return bait;
+  }
+  return null;
+}
+
+function getHighestBobberPower() {
+  let maxPower = 0;
+  for (const bobber of FISHING_BOBBERS) {
+    if (ownedBobbers[bobber.id] && bobber.power > maxPower) {
+      maxPower = bobber.power;
+    }
+  }
+  return maxPower;
+}
+
+function getGearPower() {
+  let total = 0;
+  for (const gear of FISHING_GEAR) {
+    if (ownedFishingGear[gear.id]) total += gear.power;
+  }
+  return total;
+}
+
+function getFishingPower(includeBait = true) {
+  const polePower = FISHING_POLES[fishingPoleIndex]?.power || 1;
+  const bobberPower = getHighestBobberPower();
+  const gearPower = getGearPower();
+  const baitPower = includeBait ? (getStrongestBait()?.power || 0) : 0;
+  return polePower + bobberPower + gearPower + baitPower;
+}
+
+// =========================================================================
+// FISHING MINIGAME LOOP ("!" BITE INDICATOR)
+// =========================================================================
+let fishingPhase = "idle"; // "idle" | "waiting" | "bite"
+let fishingTimer = null;
+
+function handleFishingAction() {
+  const statusEl = document.getElementById("fishingStatusText");
+  const alertEl = document.getElementById("fishingBiteAlert");
+  const btnEl = document.getElementById("fishingActionBtn");
+  const lastCatchEl = document.getElementById("fishingLastCatch");
+
+  if (fishingPhase === "idle") {
+    const bait = getStrongestBait();
+    if (!bait) {
+      statusEl.textContent = "No active bait";
+      return;
+    }
+
+    fishingPhase = "waiting";
+    alertEl.style.display = "none";
+    statusEl.textContent = `Using ${bait.name}, waiting...`;
+    btnEl.textContent = "Waiting...";
+    btnEl.disabled = true;
+
+    const biteDelayMs = 1500 + Math.random() * 3500; // 1.5s - 5s
+    fishingTimer = setTimeout(() => {
+      fishingPhase = "bite";
+      alertEl.style.display = "block";
+      statusEl.textContent = "You caught something, reel it in.";
+      btnEl.textContent = "Reel In";
+      btnEl.disabled = false;
+    }, biteDelayMs);
+  } else if (fishingPhase === "bite") {
+    clearTimeout(fishingTimer);
+    fishingPhase = "idle";
+    alertEl.style.display = "none";
+    btnEl.textContent = "Cast Line";
+
+    const usedBait = getStrongestBait();
+    const power = getFishingPower(true);
+
+    // 50% chance to consume the bait
+    let baitNote = "Kept bait!";
+    if (usedBait && Math.random() < 0.5) {
+      fishingBaitCounts[usedBait.id] = Math.max(0, (fishingBaitCounts[usedBait.id] || 0) - 1);
+      baitNote = `Used 1 ${usedBait.name}`;
+    }
+
+    // Coins: 800% to 1200% of current Fishing Power
+    const coinMult = 8 + Math.random() * 4;
+    const gainedCoins = Math.round(power * coinMult);
+    coins += gainedCoins;
+
+    // XP: 80% to 120% of coins gained
+    const xpMult = 0.8 + Math.random() * 0.4;
+    const gainedXP = Math.round(gainedCoins * xpMult);
+    xp += gainedXP;
+
+    // Seashells: roll 0, 1, or 2 for EACH point of Fishing Power
+    let gainedSeashells = 0;
+    for (let i = 0; i < power; i++) {
+      gainedSeashells += Math.floor(Math.random() * 3);
+    }
+    seashells += gainedSeashells;
+
+    // Ability Card bonus roll (in addition to normal stats)
+    let abilityNote = "";
+    const dropChance = getAbilityCardDropChance(power);
+    if (dropChance > 0 && Math.random() * 100 < dropChance) {
+      const cardRarity = rollAbilityCardRarity(power);
+      if (cardRarity) {
+        const pool = ABILITY_CARD_POOL[cardRarity] || [];
+        if (pool.length > 0) {
+          const picked = pool[Math.floor(Math.random() * pool.length)];
+          const key = `${picked.name} [${cardRarity}]`;
+          addAbilityCardToInventory(key);
+          saveAbilityState();
+          abilityNote = ` | 🃏 +1 ${picked.name} (${cardRarity})!`;
+        } else {
+          abilityCardDrops[cardRarity] = (abilityCardDrops[cardRarity] || 0) + 1;
+          abilityNote = ` | 🃏 +1 ${cardRarity} Ability Card!`;
+        }
+      }
+    }
+
+    statusEl.textContent = "You caught something!";
+    lastCatchEl.textContent =
+      `+${gainedCoins.toLocaleString()} Coins, +${gainedXP.toLocaleString()} XP, +${gainedSeashells.toLocaleString()} Seashells (${baitNote})${abilityNote}`;
+
+    saveState();
+    saveFishingState();
+    renderFishingUI();
+    updateUI();
+  }
+}
+
+// =========================================================================
+// SHOP PURCHASES
+// =========================================================================
+function buyFishingBait(baitId) {
+  const bait = FISHING_BAITS.find(b => b.id === baitId);
+  if (!bait) return;
+
+  if (bait.currency === "coins") {
+    if (coins < bait.cost) return;
+    coins -= bait.cost;
+  } else {
+    if (seashells < bait.cost) return;
+    seashells -= bait.cost;
+  }
+
+  fishingBaitCounts[bait.id] = (fishingBaitCounts[bait.id] || 0) + 1;
+  saveState();
+  saveFishingState();
+  renderFishingUI();
+  updateUI();
+}
+
+function buyFishingPole(index) {
+  if (index !== fishingPoleIndex + 1) return; // Must purchase in order
+  const pole = FISHING_POLES[index];
+  if (!pole || seashells < pole.cost) return;
+
+  seashells -= pole.cost;
+  fishingPoleIndex = index;
+  saveFishingState();
+  renderFishingUI();
+}
+
+function buyFishingBobber(bobberId) {
+  const bobber = FISHING_BOBBERS.find(b => b.id === bobberId);
+  if (!bobber || ownedBobbers[bobber.id] || seashells < bobber.cost) return;
+
+  seashells -= bobber.cost;
+  ownedBobbers[bobber.id] = true;
+  saveFishingState();
+  renderFishingUI();
+}
+
+function buyFishingGear(gearId) {
+  const gear = FISHING_GEAR.find(g => g.id === gearId);
+  if (!gear || ownedFishingGear[gear.id] || seashells < gear.cost) return;
+
+  seashells -= gear.cost;
+  ownedFishingGear[gear.id] = true;
+  saveFishingState();
+  renderFishingUI();
+}
+
+// =========================================================================
+// RENDER FISHING UI & BOTTOM BAR
+// =========================================================================
+function renderFishingUI() {
+  // Bottom stats bar (visible in all 3 sub-tabs)
+  const barCoins = document.getElementById("fishBarCoins");
+  const barXP = document.getElementById("fishBarXP");
+  const barShells = document.getElementById("fishBarSeashells");
+  const barBait = document.getElementById("fishBarBait");
+
+  if (barCoins) barCoins.textContent = coins.toLocaleString();
+  if (barXP) barXP.textContent = xp.toLocaleString();
+  if (barShells) barShells.textContent = seashells.toLocaleString();
+  if (barBait) barBait.textContent = getTotalBaitCount().toLocaleString();
+
+  // Fishing Power readout
+  const powerEl = document.getElementById("fishingPowerDisplay");
+  if (powerEl) {
+    const bait = getStrongestBait();
+    const power = getFishingPower(true);
+    powerEl.textContent = bait
+      ? `Fishing Power: ${power} (Using ${bait.name} as bait)`
+      : `Fishing Power: ${power} (No bait equipped)`;
+  }
+
+  // Bait Shop
+  const baitList = document.getElementById("fishingShopBait");
+  if (baitList) {
+    baitList.innerHTML = "";
+    for (const b of FISHING_BAITS) {
+      const owned = fishingBaitCounts[b.id] || 0;
+      const canAfford = b.currency === "coins" ? coins >= b.cost : seashells >= b.cost;
+      const currIcon = b.currency === "coins" ? "🪙" : "🐚";
+
+      const row = document.createElement("div");
+      row.className = "fishing-shop-item";
+      row.innerHTML = `
+        <div>
+          <h4>${b.name} (Owned: ${owned})</h4>
+          <p>+${b.power} Fishing Power • Cost: ${b.cost.toLocaleString()} ${currIcon}</p>
+        </div>
+        <button class="buy-btn" ${canAfford ? "" : "disabled"} onclick="buyFishingBait('${b.id}')">Buy 1</button>
+      `;
+      baitList.appendChild(row);
+    }
+  }
+
+  // Poles Shop
+  const poleList = document.getElementById("fishingShopPoles");
+  if (poleList) {
+    poleList.innerHTML = "";
+    FISHING_POLES.forEach((p, idx) => {
+      const owned = idx <= fishingPoleIndex;
+      const isNext = idx === fishingPoleIndex + 1;
+      const canAfford = isNext && seashells >= p.cost;
+
+      let btnText = "Locked";
+      if (owned) btnText = idx === fishingPoleIndex ? "Active" : "Owned";
+      else if (isNext) btnText = `Buy (${p.cost.toLocaleString()} 🐚)`;
+
+      const row = document.createElement("div");
+      row.className = "fishing-shop-item";
+      row.innerHTML = `
+        <div>
+          <h4>${p.name}</h4>
+          <p>${p.power} Fishing Power ${idx === 0 ? "• Included" : `• Cost: ${p.cost.toLocaleString()} 🐚`}</p>
+        </div>
+        <button class="buy-btn" ${canAfford ? "" : "disabled"} onclick="buyFishingPole(${idx})">${btnText}</button>
+      `;
+      poleList.appendChild(row);
+    });
+  }
+
+  // Bobbers Shop
+  const bobberList = document.getElementById("fishingShopBobbers");
+  if (bobberList) {
+    bobberList.innerHTML = "";
+    for (const bob of FISHING_BOBBERS) {
+      const owned = !!ownedBobbers[bob.id];
+      const canAfford = !owned && seashells >= bob.cost;
+
+      const row = document.createElement("div");
+      row.className = "fishing-shop-item";
+      row.innerHTML = `
+        <div>
+          <h4>${bob.name}</h4>
+          <p>${bob.power} Fishing Power • Cost: ${bob.cost.toLocaleString()} 🐚</p>
+        </div>
+        <button class="buy-btn" ${canAfford ? "" : "disabled"} onclick="buyFishingBobber('${bob.id}')">
+          ${owned ? "Owned" : `Buy (${bob.cost.toLocaleString()} 🐚)`}
+        </button>
+      `;
+      bobberList.appendChild(row);
+    }
+  }
+
+  // Gear Shop
+  const gearList = document.getElementById("fishingShopGear");
+  if (gearList) {
+    gearList.innerHTML = "";
+    for (const g of FISHING_GEAR) {
+      const owned = !!ownedFishingGear[g.id];
+      const canAfford = !owned && seashells >= g.cost;
+
+      const row = document.createElement("div");
+      row.className = "fishing-shop-item";
+      row.innerHTML = `
+        <div>
+          <h4>${g.name}</h4>
+          <p>+${g.power} Fishing Power (stacks) • Cost: ${g.cost.toLocaleString()} 🐚</p>
+        </div>
+        <button class="buy-btn" ${canAfford ? "" : "disabled"} onclick="buyFishingGear('${g.id}')">
+          ${owned ? "Owned" : `Buy (${g.cost.toLocaleString()} 🐚)`}
+        </button>
+      `;
+      gearList.appendChild(row);
+    }
+  }
+
+  // Ability Cards Placeholder Summary (if present in DOM)
+  const abilityEl = document.getElementById("abilityCardCounts");
+  if (abilityEl) {
+    const rarities = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Special"];
+    abilityEl.innerHTML = rarities.map(r => `
+      <div class="fishing-shop-item">
+        <div><h4>${r} Ability Cards</h4></div>
+        <strong>${abilityCardDrops[r] || 0}</strong>
+      </div>
+    `).join("");
+  }
+
+  renderAbilityCardsUI();
+}
+
+// =========================================================================
+// ABILITY CARD POOL
+// =========================================================================
+// Supported ability types:
+//   "xp_pct"        -> Cards give x% more XP
+//   "coin_pct"      -> Cards give x% more Coins
+//   "package_pct"   -> Packages spawn x% more often
+//   "queue_seconds" -> Packs queue x seconds faster
+
+const ABILITY_RARITIES = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Special"];
+
+const ABILITY_CARD_POOL = {
+  Common: [
+    { name: "XBladeXGMD's Jagger Bomb", image: "ab_images/xjb.png", ability: "package_pct", value: 5 },
+    { name: "cinder__block's El Sonidito", image: "ab_images/ces.png", ability: "xp_pct", value: 5 },
+    { name: "XBladeXGMD's Driproom", image: "ab_images/xdr.png", ability: "coin_pct", value: 10 },
+    { name: "Albert's Pirate Token", image: "ab_images/apt.png", ability: "coin_pct", value: 5 },
+    { name: "Brapstu's Forest Temple", image: "ab_images/bft.png", ability: "xp_pct", value: 10 },
+    { name: "Clubstep94's Magma Bound", image: "ab_images/cmb.png", ability: "package_pct", value: 2.5 },
+    { name: "XBladeXGMD's White Women", image: "ab_images/xww.png", ability: "coin_pct", value: 8 },
+    { name: "Evil's Insane Clubstep", image: "ab_images/eic.png", ability: "coin_pct", value: 2.5 },
+    { name: "Albert's Crash%", image: "ab_images/acp.png", ability: "xp_pct", value: 1.2 },
+    { name: "Normadic_'s Oshama Scramble", image: "ab_images/nos.png", ability: "coin_pct", value: 9 }
+  ],
+  Uncommon: [
+    { name: "kiwi's Billion Coins", image: "ab_images/kbc.png", ability: "coin_pct", value: 10 },
+    { name: "Clubstep94's Eon", image: "ab_images/ce.png", ability: "queue_seconds", value: 5 },
+    { name: "Lyth's Acu", image: "ab_images/la.png", ability: "xp_pct", value: 20 },
+    { name: "kiwi's Virtue", image: "ab_images/kv.png", ability: "coin_pct", value: 20 },
+    { name: "Lyth's Stellaluna", image: "ab_images/ls.png", ability: "xp_pct", value: 15 },
+    { name: "cinder__block's Anemone", image: "ab_images/ca.png", ability: "coin_pct", value: 15 },
+    { name: "XBladeXGMD's Sawakaze", image: "ab_images/xs.png", ability: "package_pct", value: 10 },
+    { name: "XBladeXGMD's Hitoyasumi", image: "ab_images/xh.png", ability: "package_pct", value: 7.5 },
+    { name: "XBladeXGMD's Domino", image: "ab_images/xd.png", ability: "xp_pct", value: 10 }
+  ],
+  Rare: [
+    { name: "Evil's Thousand Wordles", image: "ab_images/etw.png", ability: "xp_pct", value: 15 },
+    { name: "XBladeXGMD's Backstabber", image: "ab_images/xbs.png", ability: "package_pct", value: 15 },
+    { name: "voicechatping's Congregation", image: "ab_images/vcpc.png", ability: "coin_pct", value: 25 },
+    { name: "cinder__block's Давай расскажем", image: "ab_images/cdvr.png", ability: "coin_pct", value: 30 },
+    { name: "Shadow's Kingslayer", image: "ab_images/sks.png", ability: "xp_pct", value: 30 },
+    { name: "XBladeXGMD's Quadratic Function", image: "ab_images/xqf.png", ability: "queue_seconds", value: 10 },
+    { name: "cinder__block's Одиноко", image: "ab_images/codn.png", ability: "package_pct", value: 20 },
+    { name: "XBladeXGMD's sad child", image: "ab_images/xsc.png", ability: "xp_pct", value: 25 }
+  ],
+  Epic: [
+    { name: "aziya's Shiny Cosmic", image: "ab_images/asc.png", ability: "package_pct", value: 30 },
+    { name: "cinder__block's Sonic Wave", image: "ab_images/csw.png", ability: "queue_seconds", value: 15 },
+    { name: "XBladeXGMD's feeling good", image: "ab_images/xfg.png", ability: "xp_pct", value: 50 },
+    { name: "cinder__block's WACCA ULTRA DREAM MEGAMIX", image: "ab_images/cwudm.png", ability: "coin_pct", value: 40 },
+    { name: "Cosmic's Blood Echo", image: "ab_images/cbe.png", ability: "package_pct", value: 25 },
+    { name: "Brapstu's Bloodbath", image: "ab_images/bbb.png", ability: "xp_pct", value: 40 },
+    { name: "cinder__block's Arctic Lights", image: "ab_images/cal.png", ability: "coin_pct", value: 35 }
+  ],
+  Legendary: [
+    { name: "Brapstu's Bloodlust", image: "ab_images/bbl.png", ability: "coin_pct", value: 60 },
+    { name: "Albert's Power of the Dragonflame", image: "ab_images/apotd.png", ability: "xp_pct", value: 60 },
+    { name: "Evil's Introduction", image: "ab_images/ei.png", ability: "xp_pct", value: 55 },
+    { name: "voicechatping's Subterminal Point", image: "ab_images/vcpsp.png", ability: "package_pct", value: 40 },
+    { name: "Hamster's Critical Heat", image: "ab_images/hch.png", ability: "coin_pct", value: 50 },
+    { name: "LilGig's Kyouki", image: "ab_images/lgk.png", ability: "queue_seconds", value: 20 }
+  ],
+  Mythic: [
+    { name: "LilGig's Acheron", image: "ab_images/lga.png", ability: "coin_pct", value: 80 },
+    { name: "Evil's 21683 Quota", image: "ab_images/elcq.png", ability: "xp_pct", value: 80 },
+    { name: "Albert's Anathema", image: "ab_images/aa.png", ability: "coin_pct", value: 75 },
+    { name: "Brapstu's Thinking Space", image: "ab_images/bts.png", ability: "package_pct", value: 50 },
+    { name: "Llqne's Cognition", image: "ab_images/lc.png", ability: "queue_seconds", value: 25 }
+  ],
+  Special: [
+    { name: "Albert's SMB3 10:40.533", image: "ab_images/asmbwr.png", ability: "queue_seconds", value: 30 },
+    { name: "Albert's Silent Clubstep", image: "ab_images/absc.png", ability: "coin_pct", value: 100 },
+    { name: "Cosmic's Natural Disaster", image: "ab_images/cnd.png", ability: "package_pct", value: 60 },
+    { name: "Hamster's 23522 Quota", image: "ab_images/hlcq.png", ability: "xp_pct", value: 100 }
+  ]
+};
+
+function formatAbilityText(ability, value) {
+  if (ability === "xp_pct") return `Cards give +${value}% more XP`;
+  if (ability === "coin_pct") return `Cards give +${value}% more Coins`;
+  if (ability === "package_pct") return `Packages spawn ${value}% more often`;
+  if (ability === "queue_seconds") return `Packs queue ${value}s faster`;
+  return `${ability}: ${value}`;
+}
+
+function getAbilityCardByKey(cardKey) {
+  if (typeof cardKey !== "string") return null;
+  const match = cardKey.match(/^(.+?)\s+\[(.+?)\]$/);
+  if (!match) return null;
+  const [, name, rarity] = match;
+  const list = ABILITY_CARD_POOL[rarity] || [];
+  const found = list.find(c => c.name === name);
+  return found ? { ...found, rarity, cardKey } : null;
+}
+
+// =========================================================================
+// SLOT LEVELING & WEIGHTED ABILITY BOOSTS
+// =========================================================================
+// Slot levels: -1 = locked, 0 = Common, 1 = Uncommon, 2 = Rare, 3 = Epic, 4 = Legendary, 5 = Mythic, 6 = Special
+// Upgrades strictly follow: Slot 1 -> Slot 2 -> Slot 3 -> Slot 1 -> Slot 2 -> Slot 3...
+const ABILITY_SLOT_UPGRADES = [
+  // Common
+  { slot: 1, tier: 0, currency: "coins", cost: 15000 },
+  { slot: 2, tier: 0, currency: "seashells", cost: 500 },
+  // Uncommon
+  { slot: 0, tier: 1, currency: "coins", cost: 30000 },
+  { slot: 1, tier: 1, currency: "seashells", cost: 750 },
+  { slot: 2, tier: 1, currency: "seashells", cost: 1000 },
+  // Rare
+  { slot: 0, tier: 2, currency: "coins", cost: 50000 },
+  { slot: 1, tier: 2, currency: "seashells", cost: 1500 },
+  { slot: 2, tier: 2, currency: "coins", cost: 50000 },
+  // Epic
+  { slot: 0, tier: 3, currency: "seashells", cost: 1500 },
+  { slot: 1, tier: 3, currency: "seashells", cost: 2000 },
+  { slot: 2, tier: 3, currency: "coins", cost: 80000 },
+  // Legendary
+  { slot: 0, tier: 4, currency: "seashells", cost: 3000 },
+  { slot: 1, tier: 4, currency: "coins", cost: 100000 },
+  { slot: 2, tier: 4, currency: "seashells", cost: 3000 },
+  // Mythic
+  { slot: 0, tier: 5, currency: "coins", cost: 150000 },
+  { slot: 1, tier: 5, currency: "coins", cost: 200000 },
+  { slot: 2, tier: 5, currency: "seashells", cost: 5000 },
+  // Special
+  { slot: 0, tier: 6, currency: "coins", cost: 250000 },
+  { slot: 1, tier: 6, currency: "seashells", cost: 10000 },
+  { slot: 2, tier: 6, currency: "seashells", cost: 20000 }
+];
+
+// Each owned card is stored as an individual entry: { uid, cardKey }
+function createAbilityUid() {
+  return `ab_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function normalizeAbilityState() {
+  const rawInv = JSON.parse(localStorage.getItem("gacha_ability_inventory"));
+  const rawEquipped = JSON.parse(localStorage.getItem("gacha_ability_slot_equipped")) || [null, null, null];
+
+  let invList = [];
+  if (Array.isArray(rawInv)) {
+    invList = rawInv.filter(item => item && typeof item.uid === "string" && typeof item.cardKey === "string");
+  } else if (rawInv && typeof rawInv === "object") {
+    // Migrate legacy { "Name [Rarity]": count } format into individual cards
+    for (const [cardKey, count] of Object.entries(rawInv)) {
+      const qty = Math.max(0, parseInt(count) || 0);
+      for (let i = 0; i < qty; i++) {
+        invList.push({ uid: createAbilityUid(), cardKey });
+      }
+    }
+  }
+
+  // Normalize equipped slots so each stores a unique owned uid (or null)
+  const usedUids = new Set();
+  const normalizedEquipped = [0, 1, 2].map(idx => {
+    const val = rawEquipped[idx];
+    if (!val) return null;
+
+    // Direct uid match
+    const directMatch = invList.find(item => item.uid === val && !usedUids.has(item.uid));
+    if (directMatch) {
+      usedUids.add(directMatch.uid);
+      return directMatch.uid;
+    }
+
+    // Legacy cardKey match if migrating from old slot format
+    const keyMatch = invList.find(item => item.cardKey === val && !usedUids.has(item.uid));
+    if (keyMatch) {
+      usedUids.add(keyMatch.uid);
+      return keyMatch.uid;
+    }
+
+    return null;
+  });
+
+  return { invList, normalizedEquipped };
+}
+
+const { invList: initialAbilityInv, normalizedEquipped: initialAbilityEquipped } = normalizeAbilityState();
+let abilityInventory = initialAbilityInv;
+let abilitySlotLevels = JSON.parse(localStorage.getItem("gacha_ability_slot_levels")) || [0, -1, -1];
+let abilitySlotEquipped = initialAbilityEquipped;
+let abilityUpgradeStep = parseInt(localStorage.getItem("gacha_ability_upgrade_step")) || 0;
+
+function addAbilityCardToInventory(cardKey) {
+  abilityInventory.push({
+    uid: createAbilityUid(),
+    cardKey
+  });
+}
+
+function getAbilityInstanceByUid(uid) {
+  if (!uid) return null;
+  const entry = abilityInventory.find(item => item.uid === uid);
+  if (!entry) return null;
+  const info = getAbilityCardByKey(entry.cardKey);
+  if (!info) return null;
+  return { ...info, uid: entry.uid };
+}
+
+function saveAbilityState() {
+  localStorage.setItem("gacha_ability_inventory", JSON.stringify(abilityInventory));
+  localStorage.setItem("gacha_ability_slot_levels", JSON.stringify(abilitySlotLevels));
+  localStorage.setItem("gacha_ability_slot_equipped", JSON.stringify(abilitySlotEquipped));
+  localStorage.setItem("gacha_ability_upgrade_step", abilityUpgradeStep.toString());
+}
+
+const ABILITY_SLOT_WEIGHTS = [1.0, 0.67, 0.33];
+
+function getEquippedAbilityBoosts() {
+  const buckets = {
+    xp_pct: [],
+    coin_pct: [],
+    package_pct: [],
+    queue_seconds: []
+  };
+
+  for (const uid of abilitySlotEquipped) {
+    if (!uid) continue;
+    const card = getAbilityInstanceByUid(uid);
+    if (card && buckets[card.ability]) {
+      buckets[card.ability].push(card.value);
+    }
+  }
+
+  const totals = { xp_pct: 0, coin_pct: 0, package_pct: 0, queue_seconds: 0 };
+  for (const key of Object.keys(buckets)) {
+    // Sort descending so highest card gets 100%, 2nd gets 67%, 3rd gets 33%
+    const sorted = buckets[key].sort((a, b) => b - a);
+    let sum = 0;
+    for (let i = 0; i < sorted.length; i++) {
+      const weight = ABILITY_SLOT_WEIGHTS[i] ?? 0.33;
+      sum += sorted[i] * weight;
+    }
+    totals[key] = sum;
+  }
+  return totals;
+}
+
+function upgradeNextAbilitySlot() {
+  const next = ABILITY_SLOT_UPGRADES[abilityUpgradeStep];
+  if (!next) return;
+
+  if (next.currency === "coins") {
+    if (coins < next.cost) return;
+    coins -= next.cost;
+  } else {
+    if (seashells < next.cost) return;
+    seashells -= next.cost;
+  }
+
+  abilitySlotLevels[next.slot] = next.tier;
+  abilityUpgradeStep++;
+
+  saveState();
+  saveFishingState();
+  saveAbilityState();
+  renderAbilityCardsUI();
+  renderFishingUI();
+  updateUI();
+}
+
+function equipAbilityCard(uid, slotIndex) {
+  const card = getAbilityInstanceByUid(uid);
+  if (!card) return;
+  const maxTier = abilitySlotLevels[slotIndex];
+  const cardTier = ABILITY_RARITIES.indexOf(card.rarity);
+  if (maxTier < 0 || cardTier > maxTier) return;
+
+  // Ensure this individual card instance cannot be equipped in more than one slot
+  for (let i = 0; i < abilitySlotEquipped.length; i++) {
+    if (abilitySlotEquipped[i] === uid) {
+      abilitySlotEquipped[i] = null;
+    }
+  }
+
+  abilitySlotEquipped[slotIndex] = uid;
+  saveAbilityState();
+  renderAbilityCardsUI();
+  updateUI();
+}
+
+function unequipAbilitySlot(slotIndex) {
+  abilitySlotEquipped[slotIndex] = null;
+  saveAbilityState();
+  renderAbilityCardsUI();
+  updateUI();
+}
+
+// =========================================================================
+// ABILITY CARDS UI RENDERER
+// =========================================================================
+function renderAbilityCardsUI() {
+  const slotsEl = document.getElementById("abilitySlotsContainer");
+  const boostsEl = document.getElementById("abilityActiveBoosts");
+  const invEl = document.getElementById("abilityInventoryGrid");
+  if (!slotsEl || !boostsEl || !invEl) return;
+
+  const nextUpgrade = ABILITY_SLOT_UPGRADES[abilityUpgradeStep];
+
+  // Render 3 slots
+  slotsEl.innerHTML = "";
+  for (let i = 0; i < 3; i++) {
+    const level = abilitySlotLevels[i];
+    const isUnlocked = level >= 0;
+    const equippedUid = abilitySlotEquipped[i];
+    const equippedCard = equippedUid ? getAbilityInstanceByUid(equippedUid) : null;
+
+    const card = document.createElement("div");
+    card.className = `ability-slot-card ${isUnlocked ? "unlocked" : ""}`;
+
+    const isNextTarget = nextUpgrade && nextUpgrade.slot === i;
+    let upgradeBtnHtml = "";
+    if (isNextTarget) {
+      const icon = nextUpgrade.currency === "coins" ? "🪙" : "🐚";
+      const canAfford = nextUpgrade.currency === "coins" ? coins >= nextUpgrade.cost : seashells >= nextUpgrade.cost;
+      const targetName = ABILITY_RARITIES[nextUpgrade.tier];
+      upgradeBtnHtml = `<button class="buy-btn" ${canAfford ? "" : "disabled"} onclick="upgradeNextAbilitySlot()">
+        Unlock ${targetName} (${nextUpgrade.cost.toLocaleString()} ${icon})
+      </button>`;
+    } else if (nextUpgrade && level < 6) {
+      upgradeBtnHtml = `<button class="buy-btn" disabled>Upgrade Slot ${nextUpgrade.slot + 1} First</button>`;
+    } else {
+      upgradeBtnHtml = `<button class="buy-btn" disabled>Maxed (Special)</button>`;
+    }
+
+    card.innerHTML = `
+      <h4>Slot ${i + 1}</h4>
+      <div class="ability-slot-tier">${isUnlocked ? `Can hold a ${ABILITY_RARITIES[level]} Ability card` : "Locked"}</div>
+      <div class="ability-slot-equipped">
+        ${equippedCard
+          ? `<strong>${equippedCard.name}</strong><span>${formatAbilityText(equippedCard.ability, equippedCard.value)}</span>
+             <button class="buy-btn" style="margin-top:6px; padding:4px 8px; font-size:0.8rem;" onclick="unequipAbilitySlot(${i})">Unequip</button>`
+          : `<span>${isUnlocked ? "Empty slot" : "Unlock to equip"}</span>`
+        }
+      </div>
+      ${upgradeBtnHtml}
+    `;
+    slotsEl.appendChild(card);
+  }
+
+  // Render Active Boosts Summary
+  const boosts = getEquippedAbilityBoosts();
+  boostsEl.innerHTML = `
+    <span>✨ Card XP: <strong>+${boosts.xp_pct.toFixed(1)}%</strong></span>
+    <span>🪙 Card Coins: <strong>+${boosts.coin_pct.toFixed(1)}%</strong></span>
+    <span>📦 Package Spawn: <strong>+${boosts.package_pct.toFixed(1)}%</strong></span>
+    <span>⏱️ Pack Queue: <strong>-${boosts.queue_seconds.toFixed(1)}s</strong></span>
+  `;
+
+  // Render each individual card separately in Inventory
+  invEl.innerHTML = "";
+  if (!Array.isArray(abilityInventory) || abilityInventory.length === 0) {
+    invEl.innerHTML = `<p style="color:#777; grid-column: 1 / -1;">No ability cards fished up yet.</p>`;
+    return;
+  }
+
+  for (const item of abilityInventory) {
+    const info = getAbilityCardByKey(item.cardKey);
+    if (!info) continue;
+    const cardTier = ABILITY_RARITIES.indexOf(info.rarity);
+    const equippedInSlot = abilitySlotEquipped.indexOf(item.uid);
+    const escapedUid = item.uid.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+    let actionHtml = "";
+    if (equippedInSlot !== -1) {
+      actionHtml = `<span style="font-size:0.75rem; color:#2ecc71; font-weight:600;">Equipped in Slot ${equippedInSlot + 1}</span>`;
+    } else {
+      const equipButtons = [0, 1, 2]
+        .filter(idx => abilitySlotLevels[idx] >= cardTier && !abilitySlotEquipped[idx])
+        .map(idx => `<button class="buy-btn" style="padding:4px 6px; font-size:0.75rem;" onclick="equipAbilityCard('${escapedUid}', ${idx})">Slot ${idx + 1}</button>`)
+        .join(" ");
+
+      const hasAnyUnlockedSlot = [0, 1, 2].some(idx => abilitySlotLevels[idx] >= cardTier);
+      actionHtml = equipButtons || `<span style="font-size:0.75rem; color:#777;">${hasAnyUnlockedSlot ? "All eligible slots full" : "Upgrade a slot to equip"}</span>`;
+    }
+
+    const el = document.createElement("div");
+    el.className = "ability-inv-card";
+    el.innerHTML = `
+      <div class="ab-rarity" style="color: var(--${info.rarity.toLowerCase()})">${info.rarity}</div>
+      <img src="${info.image}" onerror="this.src='${FALLBACK_IMG}'" alt="${info.name}" />
+      <div class="ab-name">${info.name}</div>
+      <div class="ab-desc">${formatAbilityText(info.ability, info.value)}</div>
+      <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:4px; align-items:center;">
+        ${actionHtml}
+      </div>
+    `;
+    invEl.appendChild(el);
+  }
+}
+
 // snow
 function startTemporarySnow(count = 60) {
   const layer = document.getElementById("snow-layer");
@@ -2005,9 +3390,78 @@ function startTemporarySnow(count = 60) {
 
 startTemporarySnow();
 
-  // initialzie
-  renderCollection();
-  updateUI();
+// =========================================================================
+// Audio Config.
+// =========================================================================
+const MYTHIC_PULL_SOUND_SRC = "sfx/pullmythic.mp3";
+const SPECIAL_PULL_SOUND_SRC = "sfx/pullspecial.mp3";
+
+let pullCooldownUntil = 0;
+let pullCooldownInterval = null;
+
+function playRarityPullSound(rarity) {
+  if (!rarity) return;
+  const r = rarity.toLowerCase();
+  let src = null;
+
+  if (r === "special") {
+    src = SPECIAL_PULL_SOUND_SRC;
+  } else if (r === "mythic") {
+    src = MYTHIC_PULL_SOUND_SRC;
+  }
+
+  if (!src) return;
+
+  const audio = new Audio(src);
+  audio.currentTime = 0;
+  audio.play().catch(() => {
+    // Ignore autoplay/file errors safely
+  });
+}
+
+function triggerPullPause(seconds = 3) {
+  pullCooldownUntil = Math.max(pullCooldownUntil, Date.now() + seconds * 1000);
+  updatePullCooldownUI();
+
+  if (!pullCooldownInterval) {
+    pullCooldownInterval = setInterval(() => {
+      updatePullCooldownUI();
+      if (Date.now() >= pullCooldownUntil) {
+        clearInterval(pullCooldownInterval);
+        pullCooldownInterval = null;
+      }
+    }, 100);
+  }
+}
+
+function isPullPaused() {
+  return Date.now() < pullCooldownUntil;
+}
+
+function updatePullCooldownUI() {
+  // Update any pack-pull buttons you have (adjust IDs/selectors if your button uses a different ID)
+  const pullBtns = document.querySelectorAll("#openPackBtn, #pullPackBtn, .open-pack-btn");
+  const remainingMs = Math.max(0, pullCooldownUntil - Date.now());
+  const remainingSec = (remainingMs / 1000).toFixed(1);
+
+  pullBtns.forEach(btn => {
+    if (!btn.dataset.defaultText) {
+      btn.dataset.defaultText = btn.textContent.trim() || "Open Pack";
+    }
+
+    if (remainingMs > 0) {
+      btn.disabled = true;
+      btn.textContent = `Paused (${remainingSec}s)...`;
+    } else {
+      btn.textContent = btn.dataset.defaultText;
+      // Let your normal pack/coin/queue UI refresh re-enable if eligible
+      if (typeof updateUI === "function") updateUI();
+    }
+  });
+}
+
+  // Kick off initialization and loop safely at the bottom
+  initGameSession();
   setInterval(updateUI, 1000);
 </script>
 </body>
