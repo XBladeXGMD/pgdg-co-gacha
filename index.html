@@ -1545,7 +1545,6 @@
 
   // Returns the current pack interval in milliseconds based on upgrades owned
   function getPackIntervalMs() {
-    return BASE_PACK_INTERVAL_MS - (timeUpgradeLevel * 5000);
     const abBoosts = getEquippedAbilityBoosts();
     const baseMs = BASE_PACK_INTERVAL_MS - (timeUpgradeLevel * 5000);
     return Math.max(5000, baseMs - (abBoosts.queue_seconds * 1000));
