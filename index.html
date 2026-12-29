@@ -1382,8 +1382,8 @@
         {name: "Elf", image: "images/elf.png" },
         {name: "Krampus", image: "images/krampus.png" },
         {name: "Jesus Christ", image: "images/jesusc.png" },
-      //{name: "The Turkey", image: "images/turkey.webp" },
-      //{name: "aziya18", image: "images/aziya2.jpg" }
+        {name: "The Turkey", image: "images/turkey.webp", disable: 1 },
+        {name: "aziya18", image: "images/aziya2.jpg", disable: 1 }
       ],
     Mythic: [
       { name: "Akuriserv (Rin)", image: "images/rin.webp" },
@@ -1694,19 +1694,31 @@ let adventClaimed = JSON.parse(localStorage.getItem("gacha_advent_claimed")) || 
     return "Standard";
   }
 
-  function getAllCardsFallback() {
-    return Object.entries(CARD_POOL).flatMap(([rarity, people]) =>
-      people.map(person => ({ ...person, rarity }))
-    );
-  }
-
   function openPack() {
     if (isPullPaused()) return;
 
     syncPackQueue();
     if (queuedPacks <= 0) return;
 
-    const allCards = getAllCardsFallback();
+    //allCards = getAllCards();
+    allCards = structuredClone(CARD_POOL);
+    tempAllCards = Object.entries(allCards)
+
+	//console.log(typeof allCards);
+    tempAllCards.forEach(rarity => {
+    	//rarity = Object.entries(rarity)
+		//console.table(rarity);
+		let i = 0;
+		rarity[1].forEach(card => {
+			//console.table(card);
+			if (card.disable === 1) {
+				console.table(allCards[rarity[0]][i])
+				allCards[rarity[0]].splice(i, 1)
+				i--
+			}
+		  i++
+		})
+    })
     if (allCards.length === 0) {
       alert("Error loading cardpool, idk how this happened. Try refreshing ig");
       return;
