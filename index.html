@@ -1736,10 +1736,10 @@ let adventClaimed = JSON.parse(localStorage.getItem("gacha_advent_claimed")) || 
     let earnedThisPack = 0;
     let earnedXPThisPack = 0;
     let pulledHighRarity = null;
-
+	
     for (let i = 0; i < 3; i++) {
       let chosenRarity = rollRarity();
-      let candidates = (CARD_POOL[chosenRarity] || []).map(p => ({ ...p, rarity: chosenRarity }));
+      let candidates = (allCards[chosenRarity] || []).map(p => ({ ...p, rarity: chosenRarity }));
 
       if (chosenRarity === "Mythic" || chosenRarity === "Special") {
       pulledHighRarity = chosenRarity === "Special" ? "Special" : (pulledHighRarity || "Mythic");
