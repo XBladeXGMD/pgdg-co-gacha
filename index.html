@@ -1156,8 +1156,8 @@
 (v1.5.1) 
 </div>
 <a style="font-weight: lighter;" id="gameInfoToast" href="./info.html">How to Play/Help</a>
-<div style="color: #fef9c3; font-size: 24px;">Current Holiday Bonus: </div>
-  <div style="color: #ccffcc; font-size: 32px; font-weight: bolder; ">+0.25% Chance on Legendary Cards</div>
+<div style="color: #fb542b; font-size: 32px;">FINAL HOLIDAY BONUS: </div>
+  <div style="color: #ffec98; font-size: 24px; font-weight: bolder; ">Packs Queue 10 seconds faster, 2x more common Holo cards, +0.25% chance on Legendary cards, +0.4% chance on Epic cards, +0.01% chance on Special and Mythic cards</div>
 </div>
 
 <!-- Settings Modal Overlay -->
@@ -1408,11 +1408,11 @@
 
   // 1. Exact Rarity Rates
   const RARITIES = [
-    { name: "Special", chance: 0.02}, //-0.03
-    { name: "Mythic", chance: 0.075 },
+    { name: "Special", chance: 0.03}, //-0.01
+    { name: "Mythic", chance: 0.085 }, //-0.01
     { name: "Seasonal", chance: 0.4000000000000000000000000 },
     { name: "Legendary", chance: 0.55 }, // -.25
-    { name: "Epic", chance: 1.6 },
+    { name: "Epic", chance: 2 }, //-.4
     { name: "Rare", chance: 7.5 },
     { name: "Uncommon", chance: 15.0 },
     { name: "Common", chance: 75.005 }
@@ -1428,7 +1428,7 @@
   const MODIFIERS = [
     { name: "Shiny", chance: 1 / 1024 },
     { name: "Foil", chance: 1 / 128 },
-    { name: "Holo", chance: 1 / 20 }
+    { name: "Holo", chance: 1 / 10 } // 1/20
   ];
   // old foil is 128
 
@@ -1526,7 +1526,7 @@
   }
 
   let maxPacks = parseInt(localStorage.getItem("gacha_max_packs")) || BASE_MAX_PACKS;
-  const BASE_PACK_INTERVAL_MS = 2 * 60 * 1000; // 2:00 (120,000 ms)
+  const BASE_PACK_INTERVAL_MS = 2 * 50 * 1000; // 2:00 (120,000 ms)
 
   // 45 -> 60
 
